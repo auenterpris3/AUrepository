@@ -1,0 +1,837 @@
+/* Body General */
+body{
+    background-color: #ede3bd;
+    display: flex;
+    min-height: 100hv;
+    justify-content: center;
+    flex-direction: column;
+    margin: 25px;
+    gap: 20px;
+}
+
+/* Header general */
+header {
+    display: flex;
+    background-color: #d9c597;
+    min-width: auto;
+    padding: 15px;
+    border-radius: 100px;
+    gap: 10px;
+}
+
+h1{
+color: #553D25;
+  font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+  font-weight: bold;
+}
+
+h2{
+  color: #553D25;
+  font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+  font-weight: bold;
+  font-size: 30px;
+}
+
+/* Tablas General*/
+
+table {
+    border-collapse: collapse;
+    border: 2px solid #FFFFFF;
+    font-family: Helvetica, sans-serif;
+    font-size: 1rem;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #CCD2D8; 
+}
+
+tbody tr:hover {
+    background-color: #5731E3;
+    color: #ffffff;
+}
+
+caption {
+    background-color: #FF0066;
+    color: #FFFFFF;
+    caption-side: top;
+    font-size: 1.1rem;
+    padding: 12px;
+}
+
+thead {
+    background-color: #f54289;
+    color: #FFFFFF;
+    font-size: 1rem;
+}
+
+th,td {
+    border: 2px solid #ffffff;
+    padding: 8px 10px;
+}
+
+/*Inicio de sesion*/
+
+.log-in-body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 50px;
+}
+
+/*Div del inicio de sesion*/
+.form-login{
+    background: none;
+    box-shadow: none;
+}
+
+.log-in{
+    background-color:rgba(85, 61, 37, 0.55);
+    padding: 20px;
+    width: 380px;
+    height: 550px;
+    border-radius: 30px;
+    border: none;
+}
+
+/*Legend*/
+
+.legend-inicio{
+    color: #553D25;
+    font-weight: bold;
+    font-size: 30px;
+    font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+}
+ 
+/*Indicadores textuales (Rol, Usuario, Contraseña)*/
+
+p.indicador{
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    font-size: 18px;
+}
+
+/*Usuario y contraseña (Contenedores) */
+
+.login-container{
+    display: flex;
+    margin-bottom: 10px;
+    background-color: #553D25;
+    width: 340px;
+    height: 60px;
+    display: flex;
+    padding-left: 20px;
+    gap: 10px;
+    border-radius: 50px;
+    align-items: center;
+    color: white;
+}
+
+/*Input de Usuario y contraseña*/
+
+.username, .password{
+    background-color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 50px;
+    padding: 10px;
+    width: 300px;
+    height: 40px;
+}
+
+/*Label (Figuras) de Usuario y Contraseña*/
+
+.label-entrar{
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    font-size: 25px;
+    padding: 8px;
+}
+
+/*Contenedor de los roles*/
+
+.log-in-button{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(255, 0, 102, 0.5);
+    padding: 30px;
+    width: 300px;
+    height: 50px;
+    color: white;
+    border-radius: 20px;
+}
+
+/*Botones de Roles (C.S y SR.S)*/
+
+.botonsito{
+    background-color: #ffffff;
+    border: none;
+    color: #FF0066;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 30px;
+    border-radius: 15px;
+    cursor: pointer;
+    width: 80px;
+    height: 70px;
+}
+
+/*Indicadores Textuales de Roles (C.S y SR.S)*/
+
+.label{
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    font-size: 14px;
+
+}
+
+/*Centrar el boton de Entrar*/
+
+.entrar-boton{text-align: center;}
+
+/*Estilos del Boton de Entrar*/
+
+.entrar{
+    background-color: #FF0066;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    width: 180px;
+    height: 50px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: bold;
+}
+
+/*Contenedor del logo del Inicio de Sesion*/
+
+.log-in-caja{
+    text-align: center;
+    margin-bottom: 20px;
+    display: block;
+    justify-content: center;
+    align-items: center;
+}
+
+/*Logo opaco (Inicio de sesion)*/
+
+.log-in-logo{
+    width: 450px;
+    height: auto;
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+/*---------------------------------------------*/
+
+
+.logo-home{
+    width: 70px;
+    height: 70px;
+}
+
+.h1-au{
+  color: #000000;
+  font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+  font-weight: bold;
+}
+
+.a{color: #FF0066;}
+.u{color: #ffffff;}
+
+.lupa{
+    color: #d9c597 ;
+    background-color:#927043 ;
+    padding: 15px;
+    font-size: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    margin-left: auto;
+    width: 80px;
+    height: 80px;
+
+}
+
+
+.home-home{
+    background-color: #d9c597;
+    min-width: 100vh;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 100px;
+    border-radius: 30px;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 10px 10px 10px rgba(81, 61, 37, 0.5);
+    flex: 1;
+}
+
+.home-img{
+    width: 350px;
+    height: auto;
+}
+
+
+.home-2{
+    background-color: #927043;
+    gap: 50px;
+    padding: 20px;
+    border-radius: 25px;
+    height: 400px;
+    width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.boton-accion-cs{
+    width: 150px;
+    height: 120px;
+    cursor: pointer;
+    border-radius: 25px;
+    background-color: #d9c597;
+    color: #927043;
+    border: none;
+    font-size: 80px;
+
+}
+.boton-1{
+    justify-content: center;
+    text-align: center;
+}
+
+
+.texto-boton-home{
+    color: #d9c597;
+    font-weight: bold;
+    font-family: Helvetica, Arial, sans-serif;
+
+}
+
+/*---------------------------------------------------------------*/
+
+
+/* Header consulta */
+.consulta-cs-header{background-color: #ffffff;}
+
+
+/* Vista de la consulta */
+
+.vista-consulta{
+    width: 1150px;
+    height: 600px;
+    display: flex;
+    flex-direction: row;
+    border-radius: 30px;
+    flex: 1;
+    gap: 50px;
+    padding: 20px;
+}
+
+
+
+.lado-1-consulta{
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 25px;
+    width: 300px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-basis: 30%;
+    box-shadow: 10px 10px 10px rgba(81, 61, 37, 0.5);
+}
+
+
+.data-vacunado{
+    color: #927043;
+    font-weight: bold;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 17px;
+}
+
+
+.lado-2-consulta, .lado-2-consulta-2{
+    background-color: #D9C597;
+    gap: 60px;
+    padding: 20px;
+    border-radius: 25px;
+    width: 500px;
+    height: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+    font-weight: bold;
+    box-shadow: 10px 10px 10px rgba(81, 61, 37, 0.5);
+    flex-basis: 70%;
+}
+.vacunas-dosis{
+    display: flex;
+    flex-direction: column;
+    flex-basis: 70%;
+    padding:30px;
+    justify-content: center;
+    align-items: center;
+}
+.info-dosis{
+  padding: 1px;
+}
+
+.label-dosis{
+    font-size: 25px;
+    color: #927043;
+}
+
+.fila-dosis{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    padding: auto;
+}
+.dosis button{
+    background-color: #927043;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+.vacuna-bcg, .vacuna-antipolio, .vacuna-triple-bacteriana, .vacuna-trivalente-viral, .vacuna-pentavalente, .vacuna-toxoide-tetanica, .vacuna-antihepatitis-b, .vacuna-antiamarilica, .vacuna-anti-haemophilus{
+    gap: 10px;
+    padding: 10px;
+}
+
+
+.data-vacuna{
+    background-color: rgba(203, 179, 135, 1);
+    width: 200px;
+    height: 700px;
+    border-radius: 25px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-basis: 30%;
+}
+
+.data-vacuna p{
+    color: #D9C597;
+    font-size: 100px;
+}
+
+/*--------------- Vista de Registro ----------------*/
+
+.registro-personas-container-padre{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-direction: row;
+    align-items: stretch;
+    text-align: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.form-registro-gente{
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 450px;
+    gap: 10px;
+    box-shadow: 10px 10px 10px rgba(81, 61, 37, 0.5);
+    box-sizing: border-box;
+}
+
+.espera-carga {
+    background-color: #D9C597;
+    padding: 20px;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 10px 10px 10px rgba(81, 61, 37, 0.5);
+}
+
+.reloj{
+    font-size: 150px;
+    color: #ede3bd;
+}
+
+/*Inputs & Labels*/
+
+.label-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: auto auto auto 10px;
+    border-radius: 50px;
+    margin: 5px;
+    color: #FFFFFF;
+    background-color: rgb(47, 19, 3);
+}
+
+.label-text {
+    margin-left: 10px;
+    white-space: nowrap;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+}
+
+.button-test, .select-test {
+    padding: 20px;
+    border-radius: 50px;
+    background-color: rgb(216, 218, 218);
+    border: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+.botones-registro{
+    padding: 10px;
+}
+
+.cargar{background-color: #FF5D5D;}
+.limpiar{  background-color:#7030A0;}
+
+.limpiar, .cargar{
+    border: none;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    width: 100px;
+    height: 50px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: bold;
+}
+
+/*--------------------------------------------------------------------------*/
+
+.header-peticion{background-color: #D9C597;}
+
+.peticion-tarjeta-vista{
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 25px;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 10px 10px 10px rgba(81, 61, 37, 0.5);
+    justify-content: center;
+}
+
+.data-vacunado-peticion{
+    color: #927043;
+    font-weight: bold;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 17px;
+}
+
+/*Contenedor (label, input, boton)*/
+
+.container-peticion{
+    margin-bottom: 10px;
+    background-color: #553D25;
+    width: 400px;
+    height: 60px;
+    display: flex;
+    gap: 8px;
+    border-radius: 50px;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+.busqueda-label{
+    font-weight: bold;
+    color: white;
+    font-size: 30px;
+    display: flex;
+    flex-direction: row;
+    margin-left: 30px;
+
+}
+
+.busqueda-peticion-cedula::placeholder{
+    color: #553D25;
+    opacity: 1;
+    font-weight: bold;
+
+}
+
+/*Input*/
+
+.busqueda-peticion-cedula{
+    background-color: #ede3bd;
+    border: none;
+    border-radius: 50px;
+    padding: 10px;
+    width: 200px;
+    height: 40px;
+    margin-left: auto;
+    text-align: center;
+}
+
+.accion-peticion {
+    background-color: #FF0066;
+    border: none;
+    color: #ffffff;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    width: 300px;
+    height: 50px;
+    font-family: Helvetica, Arial, sans-serif;
+}
+.lupa-peticion{
+    color: #d9c597 ;
+    background-color:#927043 ;
+    padding: 15px;
+    font-size: 21px;
+    border-radius: 50px;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    border: none;
+    margin:0 10px;
+}
+
+/*-----------------------------------------------------*/
+
+/*View del Master*/
+
+.cajota-master{
+    min-height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    padding: 40px;
+    border-radius: 25px;
+    background-color: #D9C597;
+    gap: 40px;
+}
+
+.panel{
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 25px;
+}
+
+.tag-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    padding: 10px;
+    gap: 20px;
+}
+
+.tag, .tag2, .tag3, .tag4 {
+    flex: 1;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 20px;
+    border-left: #FF0066 solid 10px;
+    font-family: Helvetica, sans-serif;
+    font-weight: bold;
+}
+
+.button-box {
+    display: flex;
+    gap: 20px;
+    justify-content: space-around;
+}
+
+.boton-agg, .boton-ges{
+    font-weight: bold;
+    padding: 20px;
+    height: fit-content;
+    width: fit-content;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.boton-agg{background-color: #FF0066; color: #ffffff;}
+.boton-ges{background-color: #ffffff; color: #FF0066;}
+
+/*-------------------------------------------------------------*/
+
+.jurisdiccion-padre, .jurisdiccion{
+  background-color: #D9C597;  
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 25px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  padding: 40px;
+  border-radius: 25px;
+}
+.jurisdiccion{
+    flex-direction: row;
+    background-color: #ffffff;
+    padding: 20px;
+    color: #553D25;
+}
+
+.modal-box {
+    background-color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    padding: 20px;
+    border-radius: 25px;
+    color: #361B00;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-opaco{
+    width: 130px;
+    height: 150px;
+    
+}
+/*-------------------------------------------------------------*/
+
+.lado-2-consulta-2{
+    flex-direction: column;
+}
+
+.registro-personas-form-certificado{
+    
+    height: 1800px;
+    background-color: #D9C597;
+    padding: 20px;
+    border-radius: 25px;
+    width: 740px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 10px 10px 10px rgba(81, 61, 37, 0.5);
+}
+
+.registro-data-suelta{
+    background-color: #553D25; /* Color de tus botones principales */
+    color: white;
+    padding: 12px 24px;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 50px; /* Bordes bien redondeados como tus inputs */
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    width: 160px;
+}
+.certificado-input{
+    text-align: center;
+    border-radius: 40px;
+    border: none;
+    padding: 5px;
+}
+.registro-data-suelta:hover {
+    background-color: #361B00;
+}
+
+/* Efecto al hacer clic */
+.registro-data-suelta:active {
+    transform: scale(0.98);
+}
+
+/* Estilo para el texto del archivo seleccionado */
+#nombre-archivo {
+    color: #553D25;
+    font-size: 14px;
+    font-weight: bold;
+}
+.mas-container{
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    background-color: #927043;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    border-radius: 40px;
+    width: 500px;
+    height: 100px;
+}
+
+.indicar-registro-certificado{
+    font-family: Helvetica, Arial, sans-serif;
+    color: #ede3bd;
+    font-size: 16px;
+    padding: 10px;
+    width: 500px;
+    height: 50px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.botones-registro-cer{
+    padding: 10px;
+    justify-content: center;
+    display: flex;
+    gap: 100px;
+}
+
+.functions-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 20px;
+    gap: 30px;
+}
+
+.option {
+    background-color: #5731E3;
+    flex: 1;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    padding: 30px;
+    width: 100px;
+    height: 80px;
+    border-radius: 30px;
+}

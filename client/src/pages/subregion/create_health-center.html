@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Registro de Personas</title>
+</head>
+<body>
+    <header style="background-color: white;">
+       <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
+        <h1>Registro del Nuevo Personal del Centro de Salud</h1>
+    </header>
+
+    <div class="registro-personas-container-padre">
+
+        <form class="form-registro-gente">
+            <h2>Datos del Nuevo Personal del C.S</h2>
+
+            <label class="label-form" for="button"><span class="label-text">Cédula</span><input type="text" class="button-test" name="button" placeholder="Ingrese su cédula" required></label>
+                
+            <label class="label-form" for="button"><span class="label-text">Primer Nombre</span><input type="text" class="button-test" name="button" placeholder="Ingrese su primer nombre" required></label>
+
+            <label class="label-form" for="button"><span class="label-text">Segundo Nombre</span><input type="text" class="button-test" name="button" placeholder="Ingrese su segundo nombre" required></label>
+
+            <label class="label-form" for="button"><span class="label-text">Primer Apellido</span><input type="text" class="button-test" name="button" placeholder="Ingrese su primer apellido" required></label>
+
+            <label class="label-form" for="button"><span class="label-text">Segundo Apellido</span><input type="text" class="button-test" name="button" placeholder="Ingrese su segundo apellido" required></label>
+           
+            <label class="label-form" for="button"><span class="label-text">Sexo</span><select class="select-test" required>
+                    <option value="Femenino" id="sexo">Femenino</option>
+                    <option value="Masculino" id="sexo">Masculino</option></select>
+                </label>
+
+            <label class="label-form" for="button"><span class="label-text">Fecha de Nacimiento</span><input type="date" class="button-test" name="button" required></label>
+
+            <label class="label-form" for=""><span class="label-text">Direccion</span><input type="textarea" class="button-test" name="button" required></label>
+
+            <label class="label-form"for="button"><span class="label-text">Estado</span><select class="select-test" required>
+                    <option value="">Option 1</option>
+                    <option value="">Option 2</option>
+                </select>
+                </label>
+
+            <label class="label-form" for="button"><span class="label-text">Municipio</span><select class="select-test" required>
+                    <option value="">Option 1</option>
+                    <option value="">Option 2</option>
+                </select>
+                </label>
+
+            <label class="label-form" for="button"><span class="label-text">Parroquia</span><select class="select-test" required>
+                    <option value="">Option 1</option>
+                    <option value="">Option 2</option>
+                </select>
+            </label>
+
+            <label class="label-form" for="button"><span class="label-text">Ciudad</span><select class="select-test" required>
+                    <option value="">Option 1</option>
+                    <option value="">Option 2</option>
+                </select>
+            </label>
+
+            <label class="label-form" for="button"><span class="label-text">Correo</span><input type="email" class="button-test" name="button" placeholder="Ingrese su correo" required></label>
+
+            <label class="label-form" for="button"><span class="label-text">Teléfono</span><input type="text" class="button-test" name="button" placeholder="Ingrese su teléfono" required></label>
+
+             <label class="label-form" for="button"><span class="label-text">Rol en el centro</span><select class="select-test" required>
+                    <option value="">Option 1</option>
+                    <option value="">Option 2</option>
+                </select>
+            </label>
+            <label class="label-form" for="button"><span class="label-text">Centro Asignado</span><select class="select-test" required>
+                    <option value="">Option 1</option>
+                    <option value="">Option 2</option>
+                </select>
+            </label>
+            <label class="label-form" for="button"><span class="label-text">Profesión</span><select class="select-test" required>
+                    <option value="">Option 1</option>
+                    <option value="">Option 2</option>
+                </select>
+            </label>
+
+            <div class="button-box">
+                <button type="submit" class="cargar">Cargar</button>
+                <button type="reset" class="limpiar">Limpiar</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

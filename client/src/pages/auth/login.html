@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Document</title>
+</head>
+<!-- Body del inicio de sesion -->
+<body class="log-in-body">
+        
+        <!-- Inicio del formulario -->
+
+         <form action="inicio.html"  method="post" class="form-login">
+
+            <fieldset class="log-in">
+
+                <legend class="legend-inicio">Iniciar Sesión</legend>
+                  <p class="indicador">Rol</p> <!-- Indicador textual de rol -->
+              <div class="log-in-button">
+                  <button class="botonsito" ><i class="fa-solid fa-hospital"></i></button>
+                  <label for="email" class="label" >Centro de salud</label>
+                   <button class="botonsito"><i class="fa-solid fa-user-doctor"></i></button>
+                 <label for="email" class="label">Sub-region de salud</label>
+             </div>
+                 <p class="indicador">Usuario</p>
+             <div class="login-container">
+                 <label for="username" class="label-entrar"><i class="fa-solid fa-user-lock"></i></label>
+                 <input type="text" class="username" name="username" placeholder="Usuario" required>
+             </div>
+             <p class="indicador">Contraseña</p>
+              <div class="login-container">
+                <label for="password" class="label-entrar"><i class="fa-solid fa-key"></i></label>
+                <input type="password" class="password" name="password" placeholder="Contraseña" required>
+              </div><br>
+             <div class="entrar-boton">
+                  <button type="submit" class="entrar">Entrar</button>
+             </div> 
+            </fieldset>
+        </form>
+     <div class="log-in-caja">
+            <img src="../../../public/AU_Banner.png" alt="Logo" class="log-in-logo">
+     </div>
+</body>
+</html>
