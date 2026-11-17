@@ -1,46 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../assets/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Document</title>
+    <title>AU Corporation - Iniciar Sesión</title>
 </head>
-<!-- Body del inicio de sesion -->
 <body class="log-in-body">
-        
-        <!-- Inicio del formulario -->
+    <!-- Inicio del formulario de autenticación -->
+    <form id="loginForm" class="form-login">
+        <fieldset class="log-in" style="height: auto; min-height: 560px;">
+            <legend class="legend-inicio">Iniciar Sesión</legend>
+            
+            <p class="indicador">Selecciona tu Rol</p>
+            <div class="log-in-button" style="width: 320px; justify-content: space-around; padding: 15px;">
+                <div style="text-align: center;">
+                    <button type="button" class="botonsito selected" id="btnRoleCS" data-role="centro_salud" title="Centro de Salud">
+                        <i class="fa-solid fa-hospital"></i>
+                    </button>
+                    <p class="label" style="margin-top: 5px; font-size: 11px;">Centro Salud</p>
+                </div>
+                <div style="text-align: center;">
+                    <button type="button" class="botonsito" id="btnRoleSR" data-role="subregion" title="Sub-región Sanitaria">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </button>
+                    <p class="label" style="margin-top: 5px; font-size: 11px;">Sub-región</p>
+                </div>
+                <div style="text-align: center;">
+                    <button type="button" class="botonsito" id="btnRoleMaster" data-role="master" title="Gobernanza Nacional / Master">
+                        <i class="fa-solid fa-crown"></i>
+                    </button>
+                    <p class="label" style="margin-top: 5px; font-size: 11px;">Master</p>
+                </div>
+            </div>
 
-         <form action="inicio.html"  method="post" class="form-login">
+            <p class="indicador" id="rolTextoIndicador" style="color: #FFDEE9; font-size: 14px; margin-top: 10px;">
+                Acceso como: <strong>Centro de Salud</strong>
+            </p>
 
-            <fieldset class="log-in">
+            <p class="indicador">Usuario</p>
+            <div class="login-container">
+                <label for="username" class="label-entrar"><i class="fa-solid fa-user-lock"></i></label>
+                <input type="text" id="username" class="username" name="username" placeholder="Usuario" required value="operador_cs">
+            </div>
 
-                <legend class="legend-inicio">Iniciar Sesión</legend>
-                  <p class="indicador">Rol</p> <!-- Indicador textual de rol -->
-              <div class="log-in-button">
-                  <button class="botonsito" ><i class="fa-solid fa-hospital"></i></button>
-                  <label for="email" class="label" >Centro de salud</label>
-                   <button class="botonsito"><i class="fa-solid fa-user-doctor"></i></button>
-                 <label for="email" class="label">Sub-region de salud</label>
-             </div>
-                 <p class="indicador">Usuario</p>
-             <div class="login-container">
-                 <label for="username" class="label-entrar"><i class="fa-solid fa-user-lock"></i></label>
-                 <input type="text" class="username" name="username" placeholder="Usuario" required>
-             </div>
-             <p class="indicador">Contraseña</p>
-              <div class="login-container">
+            <p class="indicador">Contraseña</p>
+            <div class="login-container">
                 <label for="password" class="label-entrar"><i class="fa-solid fa-key"></i></label>
-                <input type="password" class="password" name="password" placeholder="Contraseña" required>
-              </div><br>
-             <div class="entrar-boton">
-                  <button type="submit" class="entrar">Entrar</button>
-             </div> 
-            </fieldset>
-        </form>
-     <div class="log-in-caja">
-            <img src="../../../public/AU_Banner.png" alt="Logo" class="log-in-logo">
-     </div>
+                <input type="password" id="password" class="password" name="password" placeholder="Contraseña" required value="••••••••">
+            </div>
+
+            <div class="entrar-boton" style="margin-top: 20px;">
+                <button type="submit" class="entrar">Entrar <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+            </div> 
+
+            <div class="log-in-links">
+                <a href="recu-pass.html" class="log-in-link">¿Olvidaste tu contraseña?</a>
+                <a href="../vac-card.html" class="log-in-link" style="color: #ede3bd;">
+                    <i class="fa-solid fa-id-card"></i> Consulta Pública de Tarjeta de Vacunación
+                </a>
+            </div>
+        </fieldset>
+    </form>
+
+    <div class="log-in-caja">
+        <img src="../../../public/AU_Banner.png" alt="AU Corporation Logo" class="log-in-logo">
+    </div>
+
+    <script>
+        let selectedRole = 'centro_salud';
+
+        const roleButtons = document.querySelectorAll('.botonsito');
+        const roleIndicator = document.getElementById('rolTextoIndicador');
+        const usernameInput = document.getElementById('username');
+
+        const roleNames = {
+            'centro_salud': { name: 'Centro de Salud', user: 'operador_cs' },
+            'subregion': { name: 'Sub-región Sanitaria', user: 'epidem_miranda' },
+            'master': { name: 'Administrador Nacional (Master)', user: 'admin_master' }
+        };
+
+        roleButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                roleButtons.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedRole = btn.dataset.role;
+                roleIndicator.innerHTML = `Acceso como: <strong>${roleNames[selectedRole].name}</strong>`;
+                usernameInput.value = roleNames[selectedRole].user;
+            });
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Redirigir según el rol seleccionado
+            if (selectedRole === 'centro_salud') {
+                window.location.href = '../health-center/health-center_home.html';
+            } else if (selectedRole === 'subregion') {
+                window.location.href = '../subregion/audit-view.html';
+            } else if (selectedRole === 'master') {
+                window.location.href = '../master/national-dashboard.html';
+            }
+        });
+    </script>
 </body>
 </html>

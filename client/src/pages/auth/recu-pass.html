@@ -1,40 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../assets/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Document</title>
+    <title>AU Corporation - Recuperar Contraseña</title>
 </head>
-<!-- Body del inicio de sesion -->
 <body class="log-in-body">
-        
-        <!-- Inicio del formulario -->
+    <form id="recuForm" class="form-login">
+        <fieldset class="log-in" style="height: auto; min-height: 480px;">
+            <legend class="legend-inicio">Recuperar Contraseña</legend>
+            <p style="color: #ffffff; font-family: Helvetica, Arial, sans-serif; font-size: 13px; margin-top: 10px; line-height: 1.4;">
+                Ingresa tu usuario y correo institucional registrado para enviarte un enlace seguro de restablecimiento.
+            </p>
 
-         <form action="inicio.html"  method="post">
+            <p class="indicador">Usuario Institucional</p>
+            <div class="login-container">
+                <label for="username" class="label-entrar"><i class="fa-solid fa-user-lock"></i></label>
+                <input type="text" id="username" class="username" name="username" placeholder="Usuario (Ej. operador_cs)" required>
+            </div>
 
-            <fieldset class="log-in">
+            <p class="indicador">Correo Electrónico</p>
+            <div class="login-container">
+                <label for="email" class="label-entrar"><i class="fa-solid fa-envelope"></i></label>
+                <input type="email" id="email" class="username" name="email" placeholder="correo@salud.gob.ve" required>
+            </div>
 
-                <legend class="legend-inicio">Recuperar contraseña</legend>
-              
-                 <p class="indicador">Usuario</p>
-             <div class="login-container">
-                 <label for="username" class="label-entrar"><i class="fa-solid fa-user-lock"></i></label>
-                 <input type="text" class="username" name="username" placeholder="Usuario" required>
-             </div>
-             <p class="indicador">Contraseña</p>
-              <div class="login-container">
-                <label for="password" class="label-entrar"><i class="fa-solid fa-key"></i></label>
-                <input type="password" class="password" name="password" placeholder="Contraseña" required>
-              </div><br>
-             <div class="entrar-boton">
-                  <button type="submit" class="entrar">Entrar</button>
-             </div> 
-            </fieldset>
-        </form>
-     <div class="log-in-caja">
-            <img src="../../../public/AU_Banner.png" alt="Logo" class="log-in-logo">
-     </div>
+            <div class="entrar-boton" style="margin-top: 25px;">
+                <button type="submit" class="entrar" style="width: 220px;">Enviar Enlace <i class="fa-solid fa-paper-plane"></i></button>
+            </div> 
+
+            <div class="log-in-links" style="margin-top: 25px;">
+                <a href="login.html" class="log-in-link">
+                    <i class="fa-solid fa-arrow-left"></i> Volver a Iniciar Sesión
+                </a>
+            </div>
+        </fieldset>
+    </form>
+
+    <div class="log-in-caja">
+        <img src="../../../public/AU_Banner.png" alt="AU Corporation Logo" class="log-in-logo">
+    </div>
+
+    <script>
+        document.getElementById('recuForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            alert(`Se han enviado las instrucciones de recuperación al correo: ${email}`);
+            window.location.href = 'login.html';
+        });
+    </script>
 </body>
 </html>

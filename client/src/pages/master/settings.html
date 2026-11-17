@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AU Corporation - Configuración del Sistema (Master)</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="national-dashboard.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="AU Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Configuración del Sistema</span></h1>
+        
+        <nav class="header-nav">
+            <a href="national-dashboard.html" class="nav-link-btn"><i class="fa-solid fa-chart-line"></i> Macro-Estadísticas</a>
+            <a href="../subregion/audit-view.html" class="nav-link-btn"><i class="fa-solid fa-hospital-user"></i> Subregiones</a>
+            <a href="../health-center/health-center_home.html" class="nav-link-btn"><i class="fa-solid fa-hospital"></i> Centros de Salud</a>
+            <a href="settings.html" class="nav-link-btn active"><i class="fa-solid fa-gears"></i> Configuración</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
+    </header>
+
+    <div class="cajota-master" style="min-height: auto; max-height: none;">
+        <h2 class="panel">Configuraciones Maestras y Catálogos Sanitarios</h2>
+
+        <div id="usuarios" class="modal-box" style="margin-bottom: 20px;">
+            <p><i class="fa-solid fa-user-shield"></i> <strong>Gestión de Roles y Políticas RBAC</strong></p>
+            <table style="width: 100%; margin-top: 15px;">
+                <thead>
+                    <tr>
+                        <th>Rol</th>
+                        <th>Nivel de Acceso</th>
+                        <th>Descripción</th>
+                        <th>Estatus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>MASTER</strong></td>
+                        <td>Nacional / Central</td>
+                        <td>Gobernanza completa, auditoría, catálogos nacionales y creación de subregiones.</td>
+                        <td><span style="color: #10b981; font-weight: bold;">HABILITADO</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SUBREGION</strong></td>
+                        <td>Estadal / Regional</td>
+                        <td>Supervisión de centros de salud, adscripción de personal y auditoría local.</td>
+                        <td><span style="color: #10b981; font-weight: bold;">HABILITADO</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>COORDINADOR_CS</strong></td>
+                        <td>Centro de Salud</td>
+                        <td>Aprobación de lotes, reportes epidemiológicos y firma de certificados.</td>
+                        <td><span style="color: #10b981; font-weight: bold;">HABILITADO</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>OPERADOR_VAC</strong></td>
+                        <td>Puesto de Vacunación</td>
+                        <td>Registro y aplicación de dosis en esquemas de inmunización.</td>
+                        <td><span style="color: #10b981; font-weight: bold;">HABILITADO</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="catalogo" class="modal-box">
+            <p><i class="fa-solid fa-vial-virus"></i> <strong>Catálogo Nacional de Inmunobiológicos (PAI)</strong></p>
+            <table style="width: 100%; margin-top: 15px;">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Vacuna</th>
+                        <th>Dosis Recomendadas</th>
+                        <th>Temperatura Almacenamiento</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>VAC-BCG</td>
+                        <td>BCG (Bacilo de Calmette-Guérin)</td>
+                        <td>Dosis única al nacer</td>
+                        <td>+2°C a +8°C</td>
+                        <td><button class="nav-link-btn" style="padding: 4px 10px; font-size: 11px;">Editar</button></td>
+                    </tr>
+                    <tr>
+                        <td>VAC-POL</td>
+                        <td>Antipolio Oral / Inactivada</td>
+                        <td>3 dosis + 2 refuerzos</td>
+                        <td>-20°C a +8°C</td>
+                        <td><button class="nav-link-btn" style="padding: 4px 10px; font-size: 11px;">Editar</button></td>
+                    </tr>
+                    <tr>
+                        <td>VAC-PENT</td>
+                        <td>Pentavalente (DTP + HepB + Hib)</td>
+                        <td>3 dosis</td>
+                        <td>+2°C a +8°C</td>
+                        <td><button class="nav-link-btn" style="padding: 4px 10px; font-size: 11px;">Editar</button></td>
+                    </tr>
+                    <tr>
+                        <td>VAC-AMA</td>
+                        <td>Antiamarílica (Fiebre Amarilla)</td>
+                        <td>Dosis única</td>
+                        <td>+2°C a +8°C</td>
+                        <td><button class="nav-link-btn" style="padding: 4px 10px; font-size: 11px;">Editar</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+            <button class="boton-agg" onclick="alert('Configuración guardada exitosamente.');">
+                <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
+            </button>
+            <button class="boton-ges" onclick="window.location.href='national-dashboard.html'">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Panel
+            </button>
+        </div>
+    </div>
+</body>
+</html>
+

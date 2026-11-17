@@ -1,32 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../assets/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Document</title>
+    <title>AU Corporation - Consulta de Tarjeta de Vacunación</title>
 </head>
 <body>
     <header class="header-peticion">
-        <img src="../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
-         <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation</h1>
+        <a href="vac-card.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../public/AU_Color_Icon.png" alt="AU Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Consulta Ciudadana</span></h1>
+        
+        <nav class="header-nav">
+            <a href="vac-card.html" class="nav-link-btn active"><i class="fa-solid fa-id-card"></i> Tarjeta Digital</a>
+            <a href="auth/login.html" class="nav-link-btn"><i class="fa-solid fa-user-lock"></i> Acceso Personal de Salud</a>
+        </nav>
     </header>
     
-        <div class="peticion-tarjeta-vista">
-            <h2>Datos del vacunado</h2>
-            <div class="container-peticion">
-                 <label for="" class="busqueda-label"><i class="fa-solid fa-id-card"></i></label>
-                 <input type="text" class="busqueda-peticion-cedula" name="username" placeholder="Usuario" required>
-                 <button class="lupa-peticion"><i class="fa-solid fa-magnifying-glass"></i></button>
-             </div>
-            <label for="" class="data-vacunado-peticion">Nombre: Juanito</label>
-            <label for="" class="data-vacunado-peticion">Apellido: Juanitez</label>
-            <label for="" class="data-vacunado-peticion">Sexo: No he tenido</label>
+    <div style="display: flex; justify-content: center; align-items: center; width: 100%; min-height: 70vh;">
+        <div class="peticion-tarjeta-vista" style="width: 480px; height: auto; padding: 30px;">
+            <h2 style="margin-top: 0; text-align: center;">Consulta de Inmunización</h2>
+            
+            <form id="buscarForm" onsubmit="event.preventDefault(); buscarVacunado();">
+                <div class="container-peticion" style="width: 100%;">
+                    <label class="busqueda-label" style="margin-left: 15px;"><i class="fa-solid fa-id-card"></i></label>
+                    <input type="text" id="cedulaInput" class="busqueda-peticion-cedula" placeholder="Cédula (Ej. V-18421090)" value="V-18421090" required>
+                    <button type="submit" class="lupa-peticion" title="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </form>
+
+            <div style="background-color: #EDE3BD; padding: 15px; border-radius: 15px; margin: 15px 0;">
+                <label id="dataNombre" class="data-vacunado-peticion" style="display: block; margin-bottom: 6px;">Nombre: Juanito</label>
+                <label id="dataApellido" class="data-vacunado-peticion" style="display: block; margin-bottom: 6px;">Apellido: Rodríguez</label>
+                <label id="dataSexo" class="data-vacunado-peticion" style="display: block; margin-bottom: 6px;">Sexo: Masculino</label>
+                <label id="dataDosis" class="data-vacunado-peticion" style="display: block; color: #10b981;">Estado: Esquema Completo (6 Dosis Registradas)</label>
+            </div>
+
             <div class="entrar-boton">
-                  <button type="submit" class="accion-peticion">Enviar informacion al correo</button>
-             </div>
+                <button type="button" class="accion-peticion" onclick="enviarCorreo()">
+                    <i class="fa-solid fa-envelope"></i> Enviar información al correo
+                </button>
+            </div>
+
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="health-center/health-center.html" class="nav-link-btn btn-secondary" style="font-size: 12px;">
+                    <i class="fa-solid fa-eye"></i> Ver Esquema Gráfico Detallado
+                </a>
+            </div>
         </div>
-    
+    </div>
+
+    <script>
+        function buscarVacunado() {
+            const cedula = document.getElementById('cedulaInput').value.trim();
+            if (!cedula) return;
+            alert(`Buscando registro nacional de inmunización para ${cedula}... ¡Encontrado!`);
+        }
+
+        function enviarCorreo() {
+            alert('¡Tarjeta digital con código QR de verificación emitida!\nSe ha enviado al correo electrónico asociado del paciente.');
+        }
+    </script>
 </body>
 </html>

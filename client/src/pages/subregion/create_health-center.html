@@ -1,91 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../assets/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Registro de Personas</title>
+    <title>AU Corporation - Registro de Personal de Salud</title>
 </head>
 <body>
     <header style="background-color: white;">
-       <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
-        <h1>Registro del Nuevo Personal del Centro de Salud</h1>
+        <a href="audit-view.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
+        </a>
+        <h1>Registro de Personal y Operadores de Centro de Salud</h1>
+        
+        <nav class="header-nav">
+            <a href="audit-view.html" class="nav-link-btn"><i class="fa-solid fa-arrow-left"></i> Volver a Gestión</a>
+            <a href="create_health-center.html" class="nav-link-btn active"><i class="fa-solid fa-circle-plus"></i> Registrar Personal</a>
+            <a href="../health-center/health-center_home.html" class="nav-link-btn"><i class="fa-solid fa-hospital"></i> Centro de Salud</a>
+            <a href="../master/national-dashboard.html" class="nav-link-btn"><i class="fa-solid fa-crown"></i> Panel Master</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
     </header>
 
     <div class="registro-personas-container-padre">
+        <form id="formRegistroPersonal" class="form-registro-gente">
+            <h2>Datos del Nuevo Personal Sanitario</h2>
 
-        <form class="form-registro-gente">
-            <h2>Datos del Nuevo Personal del C.S</h2>
-
-            <label class="label-form" for="button"><span class="label-text">Cédula</span><input type="text" class="button-test" name="button" placeholder="Ingrese su cédula" required></label>
+            <label class="label-form" for="cedula">
+                <span class="label-text">Cédula</span>
+                <input type="text" id="cedula" class="button-test" name="cedula" placeholder="Ej. V-21987654" required>
+            </label>
                 
-            <label class="label-form" for="button"><span class="label-text">Primer Nombre</span><input type="text" class="button-test" name="button" placeholder="Ingrese su primer nombre" required></label>
+            <label class="label-form" for="nombre1">
+                <span class="label-text">Primer Nombre</span>
+                <input type="text" id="nombre1" class="button-test" name="nombre1" placeholder="Primer nombre" required>
+            </label>
 
-            <label class="label-form" for="button"><span class="label-text">Segundo Nombre</span><input type="text" class="button-test" name="button" placeholder="Ingrese su segundo nombre" required></label>
+            <label class="label-form" for="nombre2">
+                <span class="label-text">Segundo Nombre</span>
+                <input type="text" id="nombre2" class="button-test" name="nombre2" placeholder="Segundo nombre">
+            </label>
 
-            <label class="label-form" for="button"><span class="label-text">Primer Apellido</span><input type="text" class="button-test" name="button" placeholder="Ingrese su primer apellido" required></label>
+            <label class="label-form" for="apellido1">
+                <span class="label-text">Primer Apellido</span>
+                <input type="text" id="apellido1" class="button-test" name="apellido1" placeholder="Primer apellido" required>
+            </label>
 
-            <label class="label-form" for="button"><span class="label-text">Segundo Apellido</span><input type="text" class="button-test" name="button" placeholder="Ingrese su segundo apellido" required></label>
+            <label class="label-form" for="apellido2">
+                <span class="label-text">Segundo Apellido</span>
+                <input type="text" id="apellido2" class="button-test" name="apellido2" placeholder="Segundo apellido">
+            </label>
            
-            <label class="label-form" for="button"><span class="label-text">Sexo</span><select class="select-test" required>
-                    <option value="Femenino" id="sexo">Femenino</option>
-                    <option value="Masculino" id="sexo">Masculino</option></select>
-                </label>
-
-            <label class="label-form" for="button"><span class="label-text">Fecha de Nacimiento</span><input type="date" class="button-test" name="button" required></label>
-
-            <label class="label-form" for=""><span class="label-text">Direccion</span><input type="textarea" class="button-test" name="button" required></label>
-
-            <label class="label-form"for="button"><span class="label-text">Estado</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
-                </select>
-                </label>
-
-            <label class="label-form" for="button"><span class="label-text">Municipio</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
-                </select>
-                </label>
-
-            <label class="label-form" for="button"><span class="label-text">Parroquia</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
+            <label class="label-form" for="sexo">
+                <span class="label-text">Sexo</span>
+                <select id="sexo" class="select-test" required>
+                    <option value="Femenino">Femenino</option>
+                    <option value="Masculino">Masculino</option>
                 </select>
             </label>
 
-            <label class="label-form" for="button"><span class="label-text">Ciudad</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
+            <label class="label-form" for="fecha_nac">
+                <span class="label-text">Fecha de Nacimiento</span>
+                <input type="date" id="fecha_nac" class="button-test" name="fecha_nac" required>
+            </label>
+
+            <label class="label-form" for="direccion">
+                <span class="label-text">Dirección</span>
+                <input type="text" id="direccion" class="button-test" name="direccion" placeholder="Sector y Residencia" required>
+            </label>
+
+            <label class="label-form" for="estado">
+                <span class="label-text">Estado</span>
+                <select id="estado" class="select-test" required>
+                    <option value="Guárico">Guárico</option>
+                    <option value="Miranda">Miranda</option>
+                    <option value="Distrito Capital">Distrito Capital</option>
                 </select>
             </label>
 
-            <label class="label-form" for="button"><span class="label-text">Correo</span><input type="email" class="button-test" name="button" placeholder="Ingrese su correo" required></label>
-
-            <label class="label-form" for="button"><span class="label-text">Teléfono</span><input type="text" class="button-test" name="button" placeholder="Ingrese su teléfono" required></label>
-
-             <label class="label-form" for="button"><span class="label-text">Rol en el centro</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
-                </select>
-            </label>
-            <label class="label-form" for="button"><span class="label-text">Centro Asignado</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
-                </select>
-            </label>
-            <label class="label-form" for="button"><span class="label-text">Profesión</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
+            <label class="label-form" for="municipio">
+                <span class="label-text">Municipio</span>
+                <select id="municipio" class="select-test" required>
+                    <option value="Juan Germán Roscio">Juan Germán Roscio</option>
+                    <option value="Francisco de Miranda">Francisco de Miranda</option>
+                    <option value="Guaicaipuro">Guaicaipuro</option>
                 </select>
             </label>
 
-            <div class="button-box">
+            <label class="label-form" for="parroquia">
+                <span class="label-text">Parroquia</span>
+                <select id="parroquia" class="select-test" required>
+                    <option value="San Juan de los Morros">San Juan de los Morros</option>
+                    <option value="Calabozo">Calabozo</option>
+                    <option value="Los Teques">Los Teques</option>
+                </select>
+            </label>
+
+            <label class="label-form" for="ciudad">
+                <span class="label-text">Ciudad</span>
+                <select id="ciudad" class="select-test" required>
+                    <option value="San Juan de los Morros">San Juan de los Morros</option>
+                    <option value="Calabozo">Calabozo</option>
+                    <option value="Caracas">Caracas</option>
+                </select>
+            </label>
+
+            <label class="label-form" for="correo">
+                <span class="label-text">Correo Institucional</span>
+                <input type="email" id="correo" class="button-test" name="correo" placeholder="usuario@salud.gob.ve" required>
+            </label>
+
+            <label class="label-form" for="telefono">
+                <span class="label-text">Teléfono</span>
+                <input type="text" id="telefono" class="button-test" name="telefono" placeholder="0416-5551234" required>
+            </label>
+
+            <label class="label-form" for="rol">
+                <span class="label-text">Rol en el Centro</span>
+                <select id="rol" class="select-test" required>
+                    <option value="OPERADOR_VAC">OPERADOR_VAC (Vacunador)</option>
+                    <option value="COORDINADOR_CS">COORDINADOR_CS (Coordinador de Centro)</option>
+                    <option value="REGISTRADOR">REGISTRADOR (Carga de Datos)</option>
+                </select>
+            </label>
+
+            <label class="label-form" for="centro">
+                <span class="label-text">Centro Asignado</span>
+                <select id="centro" class="select-test" required>
+                    <option value="CDI Che Guevara">CDI Che Guevara (San Juan de los Morros)</option>
+                    <option value="Ambulatorio Central">Ambulatorio Central</option>
+                    <option value="Hospital Ranuárez Balza">Hospital Ranuárez Balza</option>
+                    <option value="Clínica Popular El Valle">Clínica Popular El Valle</option>
+                </select>
+            </label>
+
+            <label class="label-form" for="profesion">
+                <span class="label-text">Profesión</span>
+                <select id="profesion" class="select-test" required>
+                    <option value="Médico General">Médico General</option>
+                    <option value="Médico Epidemiólogo">Médico Epidemiólogo</option>
+                    <option value="Lic. en Enfermería">Lic. en Enfermería</option>
+                    <option value="Bioanalista">Bioanalista</option>
+                    <option value="TSU Registros Médicos">TSU Registros Médicos</option>
+                </select>
+            </label>
+
+            <div class="button-box" style="margin-top: 15px;">
                 <button type="submit" class="cargar">Cargar</button>
                 <button type="reset" class="limpiar">Limpiar</button>
             </div>
         </form>
     </div>
+
+    <script>
+        document.getElementById('formRegistroPersonal').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre1').value;
+            const centro = document.getElementById('centro').value;
+            alert(`¡Personal sanitario ${nombre} adscrito con éxito al ${centro}!\nVolviendo al panel subregional...`);
+            window.location.href = 'audit-view.html';
+        });
+    </script>
 </body>
 </html>

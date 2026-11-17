@@ -1,79 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion de Centros de Usuario</title>
+    <title>AU Corporation - Gestión Subregional</title>
     <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
     <header>
-        <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
-        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation</h1>
+        <a href="audit-view.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Sub-región Sanitaria</span></h1>
+        
+        <nav class="header-nav">
+            <a href="audit-view.html" class="nav-link-btn active"><i class="fa-solid fa-hospital-user"></i> Personal y Centros</a>
+            <a href="create_health-center.html" class="nav-link-btn"><i class="fa-solid fa-circle-plus"></i> Registrar Personal</a>
+            <a href="../health-center/health-center_home.html" class="nav-link-btn"><i class="fa-solid fa-hospital"></i> Ver Centro Salud</a>
+            <a href="../master/national-dashboard.html" class="nav-link-btn"><i class="fa-solid fa-crown"></i> Panel Master</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
     </header>
-    <div class="cajota-master">
+
+    <div class="cajota-master" style="min-height: auto; max-height: none;">
         <h2 class="panel">Gestión de Usuarios y Operadores de Centros de Salud</h2>
-    <div class="jurisdiccion">
-        <p>Jurisdicción: Subregión de Salud </p> 
-        <label for="">(No Establecido)</label>
+        
+        <div class="jurisdiccion">
+            <p style="margin: 0;">Jurisdicción: <strong>Subregión de Salud Guárico Central</strong></p> 
+            <label style="color: #FF0066; font-weight: bold;">(Código Autorización: SUB-GUÁRICO-01)</label>
+        </div>
+        
+        <div style="display: flex; gap: 15px;">
+            <button class="boton-agg" onclick="window.location.href='create_health-center.html'">
+                <i class="fa-solid fa-plus"></i> Agregar Nuevo Personal de Salud
+            </button>
+            <button class="boton-ges" onclick="window.location.href='../health-center/health-center.html'">
+                <i class="fa-solid fa-syringe"></i> Ver Dosis en Centro de Salud
+            </button>
+        </div>
+
+        <table style="width: 100%;">
+            <caption><strong>Personal Asignado a los Centros de Salud de la Subregión</strong></caption>
+            <thead>
+                <tr>
+                    <th>ID Usuario</th>
+                    <th>Personal Registrado</th>
+                    <th>Cédula</th>
+                    <th>Rol en Centro</th>
+                    <th>Centro Asignado</th>
+                    <th>Estatus</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="cursor: pointer;" onclick="seleccionarPersonal('Elena María', 'Rivas Mendoza', 'e.rivas@salud.gob.ve', 'V-18421090', 'CDI Che Guevara (San Juan)', 'Operador Vacunador')">
+                    <td>USR-104</td>
+                    <td>Dra. Elena Rivas</td>
+                    <td>V-18421090</td>
+                    <td>OPERADOR_VAC</td>
+                    <td>CDI Che Guevara</td>
+                    <td><span style="color: #10b981; font-weight: bold;">ACTIVO</span></td>
+                    <td><button class="nav-link-btn" style="padding: 5px 10px; font-size: 11px;">Ver Detalle</button></td>
+                </tr>
+                <tr style="cursor: pointer;" onclick="seleccionarPersonal('Pedro José', 'Gómez Salcedo', 'p.gomez@salud.gob.ve', 'V-20118543', 'Ambulatorio Central', 'Coordinador CS')">
+                    <td>USR-105</td>
+                    <td>Lic. Pedro Gómez</td>
+                    <td>V-20118543</td>
+                    <td>COORDINADOR_CS</td>
+                    <td>Ambulatorio Central</td>
+                    <td><span style="color: #10b981; font-weight: bold;">ACTIVO</span></td>
+                    <td><button class="nav-link-btn" style="padding: 5px 10px; font-size: 11px;">Ver Detalle</button></td>
+                </tr>
+                <tr style="cursor: pointer;" onclick="seleccionarPersonal('María Eugenia', 'Fernández Peña', 'm.fernandez@salud.gob.ve', 'V-22901312', 'Hospital Ranuárez', 'Registrador Sanitario')">
+                    <td>USR-108</td>
+                    <td>María Fernández</td>
+                    <td>V-22901312</td>
+                    <td>REGISTRADOR</td>
+                    <td>Hospital Ranuárez</td>
+                    <td><span style="color: #ef4444; font-weight: bold;">INACTIVO</span></td>
+                    <td><button class="nav-link-btn" style="padding: 5px 10px; font-size: 11px;">Ver Detalle</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="modal-box" id="detallePersonal">
+            <p><strong>Ficha de Personal Seleccionado:</strong> Autorización Subregional: SUB-GUÁRICO-01</p>
+            <ul style="line-height: 1.8;">
+                <li id="detNombre">Nombres: Elena María</li>
+                <li id="detApellido">Apellidos: Rivas Mendoza</li>
+                <li id="detCorreo">Correo: e.rivas@salud.gob.ve</li>
+                <li id="detCedula">Cédula: V-18421090</li>
+                <li id="detCentro">Centro: CDI Che Guevara (San Juan)</li>
+                <li id="detRol">Rol: Operador Vacunador</li>
+            </ul>
+        </div>
     </div>
-    
-    <button class="boton-agg">Agregar Centro de Salud</button>
 
-    <table>
-        <caption><strong>Personal Asignado a los Centros de Salud de la Subregión</strong></caption>
-        <thead>
-            <tr>
-                <td>ID Usuario</td>
-                <td>Personal Registrado</td>
-                <td>Cédula</td>
-                <td>Rol en Centro</td>
-                <td>Centro Asignado</td>
-                <td>Estatus</td>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>USR-104</td>
-                <td>Dra. Elena Rivas</td>
-                <td>V-18421090</td>
-                <td>OPERADOR_VAC</td>
-                <td>CDI Che Guevara</td>
-                <td>ACTIVO</td>
-            </tr>
-            <tr>
-                <td>USR-105</td>
-                <td>Lic. Pedro Gómez</td>
-                <td>V-20118543</td>
-                <td>COORDINADOR_CS</td>
-                <td>Ambulatorio Central</td>
-                <td>ACTIVO</td>
-            </tr>
-            <tr>
-                <td>USR-108</td>
-                <td>María Fernández</td>
-                <td>V-22901312</td>
-                <td>REGISTRADOR</td>
-                <td>Hospital Ranuárez</td>
-                <td>INACTIVO</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="modal-box">
-        <p>Autorización Subregional: SUB-GUÁRICO-01</p>
-
-        <ul>
-            <li>Nombres: Elena María </li>
-            <li>Apellidos: Rivas Mendoza</li>
-            <li>Correo: e.rivas@salud.gob.ve</li>
-            <li>Cédula: V-18421090</li>
-            <li>Correo Electrónico:</li>
-            <li>Centro: CDI Che Guevara (San Juan) ∨</li>
-            <li>Rol: Operador Vacunador ∨</li>
-        </ul>
-    </div>
-</div>
+    <script>
+        function seleccionarPersonal(nombre, apellido, correo, cedula, centro, rol) {
+            document.getElementById('detNombre').innerText = `Nombres: ${nombre}`;
+            document.getElementById('detApellido').innerText = `Apellidos: ${apellido}`;
+            document.getElementById('detCorreo').innerText = `Correo: ${correo}`;
+            document.getElementById('detCedula').innerText = `Cédula: ${cedula}`;
+            document.getElementById('detCentro').innerText = `Centro: ${centro}`;
+            document.getElementById('detRol').innerText = `Rol: ${rol}`;
+            
+            const box = document.getElementById('detallePersonal');
+            box.style.border = '2px solid #FF0066';
+            setTimeout(() => { box.style.border = 'none'; }, 800);
+        }
+    </script>
 </body>
 </html>

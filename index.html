@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AU Corporation - Sistema Nacional de Inmunización y Salud</title>
+    <link rel="stylesheet" href="client/src/assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 30px auto;
+            width: 100%;
+        }
+        .portal-card {
+            background-color: #ffffff;
+            border-radius: 25px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 20px rgba(81, 61, 37, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border-top: 6px solid #FF0066;
+        }
+        .portal-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(81, 61, 37, 0.25);
+        }
+        .portal-icon {
+            font-size: 45px;
+            color: #FF0066;
+            margin-bottom: 15px;
+        }
+        .portal-title {
+            color: #553D25;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+        }
+        .portal-desc {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            font-family: Helvetica, Arial, sans-serif;
+        }
+        .portal-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body style="min-height: 100vh;">
+    <header>
+        <img src="client/public/AU_Color_Icon.png" alt="AU Logo" class="logo-home">
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Portal Central de Acceso</span></h1>
+        
+        <nav class="header-nav">
+            <a href="client/src/pages/auth/login.html" class="nav-link-btn" style="background-color: #FF0066;">
+                <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+            </a>
+            <a href="client/src/pages/vac-card.html" class="nav-link-btn btn-secondary">
+                <i class="fa-solid fa-id-card"></i> Portal Ciudadano
+            </a>
+        </nav>
+    </header>
+
+    <div style="max-width: 1200px; margin: 20px auto 0 auto; text-align: center; width: 100%;">
+        <div style="background-color: #D9C597; padding: 40px; border-radius: 30px; box-shadow: 0 8px 20px rgba(81,61,37,0.2);">
+            <img src="client/public/AU_Banner.png" alt="AU Banner" style="max-width: 320px; height: auto; margin-bottom: 15px;">
+            <h2 style="margin: 0 0 10px 0; color: #553D25;">Plataforma Integrada de Inmunización y Certificación de Salud</h2>
+            <p style="font-family: Helvetica, Arial, sans-serif; color: #361B00; font-size: 16px; max-width: 750px; margin: 0 auto 25px auto;">
+                Todas las páginas, roles y flujos del sistema están conectados. Selecciona un módulo para acceder o inicia sesión directamente.
+            </p>
+            <a href="client/src/pages/auth/login.html" class="entrar" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;">
+                Ingresar al Sistema <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="portal-grid">
+        <!-- Tarjeta 1: Autenticación -->
+        <div class="portal-card">
+            <div>
+                <div class="portal-icon"><i class="fa-solid fa-user-lock"></i></div>
+                <h3 class="portal-title">1. Autenticación & Acceso</h3>
+                <p class="portal-desc">Punto de entrada con selección de roles, validación institucional y recuperación de contraseñas.</p>
+            </div>
+            <div class="portal-links">
+                <a href="client/src/pages/auth/login.html" class="nav-link-btn"><i class="fa-solid fa-sign-in-alt"></i> Iniciar Sesión</a>
+                <a href="client/src/pages/auth/recu-pass.html" class="nav-link-btn btn-secondary"><i class="fa-solid fa-key"></i> Recuperar Clave</a>
+            </div>
+        </div>
+
+        <!-- Tarjeta 2: Centro de Salud -->
+        <div class="portal-card" style="border-top-color: #927043;">
+            <div>
+                <div class="portal-icon" style="color: #927043;"><i class="fa-solid fa-hospital"></i></div>
+                <h3 class="portal-title">2. Centro de Salud</h3>
+                <p class="portal-desc">Operación diaria de puestos de vacunación, registro de pacientes, esquema de dosis y certificados médicos.</p>
+            </div>
+            <div class="portal-links">
+                <a href="client/src/pages/health-center/health-center_home.html" class="nav-link-btn"><i class="fa-solid fa-house"></i> Inicio Centro Salud</a>
+                <a href="client/src/pages/health-center/health-center_2.html" class="nav-link-btn btn-secondary"><i class="fa-solid fa-user-plus"></i> Registrar Paciente</a>
+                <a href="client/src/pages/health-center/health-center.html" class="nav-link-btn btn-secondary"><i class="fa-solid fa-syringe"></i> Consulta & Dosis</a>
+                <a href="client/src/pages/health-center/health-center-gente.html" class="nav-link-btn btn-secondary"><i class="fa-solid fa-file-medical"></i> Certificado de Salud</a>
+            </div>
+        </div>
+
+        <!-- Tarjeta 3: Subregión -->
+        <div class="portal-card" style="border-top-color: #7030A0;">
+            <div>
+                <div class="portal-icon" style="color: #7030A0;"><i class="fa-solid fa-hospital-user"></i></div>
+                <h3 class="portal-title">3. Sub-región Sanitaria</h3>
+                <p class="portal-desc">Supervisión epidemiológica estadal, asignación de personal sanitario y control de centros de salud.</p>
+            </div>
+            <div class="portal-links">
+                <a href="client/src/pages/subregion/audit-view.html" class="nav-link-btn"><i class="fa-solid fa-users-gear"></i> Gestión y Personal</a>
+                <a href="client/src/pages/subregion/create_health-center.html" class="nav-link-btn btn-secondary"><i class="fa-solid fa-user-plus"></i> Adscribir Personal</a>
+            </div>
+        </div>
+
+        <!-- Tarjeta 4: Master Nacional -->
+        <div class="portal-card" style="border-top-color: #5731E3;">
+            <div>
+                <div class="portal-icon" style="color: #5731E3;"><i class="fa-solid fa-crown"></i></div>
+                <h3 class="portal-title">4. Gobernanza Nacional (Master)</h3>
+                <p class="portal-desc">Macro-estadísticas nacionales, cobertura PAI, bitácora de auditoría forense y gestión de catálogos.</p>
+            </div>
+            <div class="portal-links">
+                <a href="client/src/pages/master/national-dashboard.html" class="nav-link-btn"><i class="fa-solid fa-chart-line"></i> Dashboard Nacional</a>
+                <a href="client/src/pages/master/settings.html" class="nav-link-btn btn-secondary"><i class="fa-solid fa-gears"></i> Catálogos & Config</a>
+            </div>
+        </div>
+
+        <!-- Tarjeta 5: Ciudadano -->
+        <div class="portal-card" style="border-top-color: #10b981;">
+            <div>
+                <div class="portal-icon" style="color: #10b981;"><i class="fa-solid fa-id-card"></i></div>
+                <h3 class="portal-title">5. Consulta Ciudadana</h3>
+                <p class="portal-desc">Acceso público para pacientes: consulta rápida por cédula y solicitud de carnet digital con código QR.</p>
+            </div>
+            <div class="portal-links">
+                <a href="client/src/pages/vac-card.html" class="nav-link-btn" style="background-color: #10b981;"><i class="fa-solid fa-magnifying-glass"></i> Consultar Carnet</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

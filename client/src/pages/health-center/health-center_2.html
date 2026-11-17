@@ -1,40 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../assets/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Registro de Personas</title>
+    <title>AU Corporation - Registrar Paciente</title>
 </head>
 <body>
     <header style="background-color: white;">
-       <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
+        <a href="health-center_home.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="AU Logo" class="logo-home">
+        </a>
         <h1>Registrar Personas</h1>
+        
+        <nav class="header-nav">
+            <a href="health-center_home.html" class="nav-link-btn"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="health-center_2.html" class="nav-link-btn active"><i class="fa-solid fa-user-plus"></i> Registrar Paciente</a>
+            <a href="health-center.html" class="nav-link-btn"><i class="fa-solid fa-syringe"></i> Consulta / Dosis</a>
+            <a href="health-center-gente.html" class="nav-link-btn"><i class="fa-solid fa-file-medical"></i> Certificados</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
     </header>
 
     <div class="registro-personas-container-padre">
-        <form class="form-registro-gente">
+        <form id="formRegistroPaciente" class="form-registro-gente">
             <h2>Datos del Vacunado</h2>
 
-            <label class="label-form" for="button"><span class="label-text">Cédula</span><input type="text" class="button-test" name="button" placeholder="Ingrese su cédula" required></label>
+            <label class="label-form" for="cedula">
+                <span class="label-text">Cédula</span>
+                <input type="text" id="cedula" class="button-test" name="cedula" placeholder="Ej. V-28123456" required>
+            </label>
                 
-            <label class="label-form" for="button"><span class="label-text">Primer Nombre</span><input type="text" class="button-test" name="button" placeholder="Ingrese su primer nombre" required></label>
+            <label class="label-form" for="nombre1">
+                <span class="label-text">Primer Nombre</span>
+                <input type="text" id="nombre1" class="button-test" name="nombre1" placeholder="Ingrese su primer nombre" required>
+            </label>
 
-            <label class="label-form" for="button"><span class="label-text">Segundo Nombre</span><input type="text" class="button-test" name="button" placeholder="Ingrese su segundo nombre" required></label>
+            <label class="label-form" for="nombre2">
+                <span class="label-text">Segundo Nombre</span>
+                <input type="text" id="nombre2" class="button-test" name="nombre2" placeholder="Ingrese su segundo nombre">
+            </label>
 
-            <label class="label-form" for="button"><span class="label-text">Primer Apellido</span><input type="text" class="button-test" name="button" placeholder="Ingrese su primer apellido" required></label>
+            <label class="label-form" for="apellido1">
+                <span class="label-text">Primer Apellido</span>
+                <input type="text" id="apellido1" class="button-test" name="apellido1" placeholder="Ingrese su primer apellido" required>
+            </label>
 
-            <label class="label-form" for="button"><span class="label-text">Segundo Apellido</span><input type="text" class="button-test" name="button" placeholder="Ingrese su segundo apellido" required></label>
+            <label class="label-form" for="apellido2">
+                <span class="label-text">Segundo Apellido</span>
+                <input type="text" id="apellido2" class="button-test" name="apellido2" placeholder="Ingrese su segundo apellido">
+            </label>
            
-            <label class="label-form" for="button"><span class="label-text">Sexo</span><select class="select-test" required>
-                    <option value="Femenino" id="sexo">Femenino</option>
-                    <option value="Masculino" id="sexo">Masculino</option></select>
-                </label>
+            <label class="label-form" for="sexo">
+                <span class="label-text">Sexo</span>
+                <select id="sexo" class="select-test" required>
+                    <option value="Femenino">Femenino</option>
+                    <option value="Masculino">Masculino</option>
+                </select>
+            </label>
 
-            <label class="label-form" for="button"><span class="label-text">Fecha de Nacimiento</span><input type="date" class="button-test" name="button" required></label>
+            <label class="label-form" for="fecha_nac">
+                <span class="label-text">Fecha de Nacimiento</span>
+                <input type="date" id="fecha_nac" class="button-test" name="fecha_nac" required>
+            </label>
 
-            <label class="label-form" for="button"><span class="label-text">Grupo Sanguineo</span><select class="select-test" required>
+            <label class="label-form" for="grupo_sanguineo">
+                <span class="label-text">Grupo Sanguíneo</span>
+                <select id="grupo_sanguineo" class="select-test" required>
                     <option value="O+">O+</option>
                     <option value="O-">O-</option>
                     <option value="A+">A+</option>
@@ -44,49 +77,93 @@
                     <option value="AB+">AB+</option>
                     <option value="AB-">AB-</option>
                 </select>
-                </label>
+            </label>
 
-            <label class="label-form" for=""><span class="label-text">Direccion</span><input type="textarea" class="button-test" name="button" required></label>
+            <label class="label-form" for="direccion">
+                <span class="label-text">Dirección</span>
+                <input type="text" id="direccion" class="button-test" name="direccion" placeholder="Sector, Calle, Casa/Apto" required>
+            </label>
 
-            <label class="label-form"for="button"><span class="label-text">Estado</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
-                </select>
-                </label>
-
-            <label class="label-form" for="button"><span class="label-text">Municipio</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
-                </select>
-                </label>
-
-            <label class="label-form" for="button"><span class="label-text">Parroquia</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
+            <label class="label-form" for="estado">
+                <span class="label-text">Estado</span>
+                <select id="estado" class="select-test" required>
+                    <option value="Guárico">Guárico</option>
+                    <option value="Miranda">Miranda</option>
+                    <option value="Distrito Capital">Distrito Capital</option>
+                    <option value="Carabobo">Carabobo</option>
+                    <option value="Aragua">Aragua</option>
                 </select>
             </label>
 
-            <label class="label-form" for="button"><span class="label-text">Ciudad</span><select class="select-test" required>
-                    <option value="">Option 1</option>
-                    <option value="">Option 2</option>
+            <label class="label-form" for="municipio">
+                <span class="label-text">Municipio</span>
+                <select id="municipio" class="select-test" required>
+                    <option value="Juan Germán Roscio">Juan Germán Roscio</option>
+                    <option value="Guaicaipuro">Guaicaipuro</option>
+                    <option value="Libertador">Libertador</option>
+                    <option value="Valencia">Valencia</option>
                 </select>
             </label>
 
-            <label class="label-form" for="button"><span class="label-text">Correo</span><input type="email" class="button-test" name="button" placeholder="Ingrese su correo" required></label>
+            <label class="label-form" for="parroquia">
+                <span class="label-text">Parroquia</span>
+                <select id="parroquia" class="select-test" required>
+                    <option value="San Juan de los Morros">San Juan de los Morros</option>
+                    <option value="Los Teques">Los Teques</option>
+                    <option value="El Valle">El Valle</option>
+                    <option value="San José">San José</option>
+                </select>
+            </label>
 
-            <label class="label-form" for="button"><span class="label-text">Teléfono</span><input type="text" class="button-test" name="button" placeholder="Ingrese su teléfono" required></label>
+            <label class="label-form" for="ciudad">
+                <span class="label-text">Ciudad</span>
+                <select id="ciudad" class="select-test" required>
+                    <option value="San Juan de los Morros">San Juan de los Morros</option>
+                    <option value="Caracas">Caracas</option>
+                    <option value="Los Teques">Los Teques</option>
+                    <option value="Valencia">Valencia</option>
+                </select>
+            </label>
+
+            <label class="label-form" for="correo">
+                <span class="label-text">Correo</span>
+                <input type="email" id="correo" class="button-test" name="correo" placeholder="paciente@correo.com" required>
+            </label>
+
+            <label class="label-form" for="telefono">
+                <span class="label-text">Teléfono</span>
+                <input type="text" id="telefono" class="button-test" name="telefono" placeholder="0412-1234567" required>
+            </label>
              
-            <label class="label-form" for="button"><span class="label-text">Representante</span><input type="text" class="button-test" name="button" placeholder="Ingrese su representante" required></label>
+            <label class="label-form" for="representante">
+                <span class="label-text">Representante</span>
+                <input type="text" id="representante" class="button-test" name="representante" placeholder="Nombre del tutor o representante (si aplica)">
+            </label>
 
-            <div class="button-box">
+            <div class="button-box" style="margin-top: 15px;">
                 <button type="submit" class="cargar">Cargar</button>
                 <button type="reset" class="limpiar">Limpiar</button>
             </div>
         </form>
 
-        <div class="espera-carga">
-            <p class="reloj"><i class="fa-regular fa-hourglass-half"></i></p>
+        <div class="espera-carga" style="cursor: pointer;" title="Ir a la consulta de dosis" onclick="window.location.href='health-center.html'">
+            <div>
+                <p class="reloj"><i class="fa-regular fa-hourglass-half"></i></p>
+                <p style="color: #553D25; font-family: Helvetica, sans-serif; font-weight: bold; margin-top: 10px;">
+                    Historial y Consulta <i class="fa-solid fa-arrow-right"></i>
+                </p>
+            </div>
         </div>
     </div>
+
+    <script>
+        document.getElementById('formRegistroPaciente').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const cedula = document.getElementById('cedula').value;
+            const nombre = document.getElementById('nombre1').value;
+            alert(`¡Paciente ${nombre} (${cedula}) registrado exitosamente!\nRedirigiendo a la consulta y esquema de dosis...`);
+            window.location.href = 'health-center.html';
+        });
+    </script>
 </body>
 </html>

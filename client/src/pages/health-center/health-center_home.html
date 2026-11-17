@@ -1,30 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../assets/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Inicio</title>
+    <title>AU Corporation - Inicio Centro de Salud</title>
 </head>
 <body>
     <header>
-        <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
-        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation</h1>
-        <button class="lupa"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="health-center_home.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="AU Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Centro de Salud</span></h1>
+        
+        <nav class="header-nav">
+            <a href="health-center_home.html" class="nav-link-btn active"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="health-center_2.html" class="nav-link-btn"><i class="fa-solid fa-user-plus"></i> Registrar Paciente</a>
+            <a href="health-center.html" class="nav-link-btn"><i class="fa-solid fa-syringe"></i> Consulta / Dosis</a>
+            <a href="health-center-gente.html" class="nav-link-btn"><i class="fa-solid fa-file-medical"></i> Certificados</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout" title="Cerrar Sesión"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
+
+        <button class="lupa" title="Buscar paciente o consulta" onclick="window.location.href='health-center.html'">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
     </header>
+
     <div class="home-home">
         <div class="home-1">
-            <img src="../../../public/AU_Banner.png" alt="Logo" class="home-img">
+            <img src="../../../public/AU_Banner.png" alt="AU Corporation Banner" class="home-img">
+            <p style="text-align: center; color: #553D25; font-family: Helvetica, sans-serif; font-weight: bold; margin-top: 15px;">
+                Módulo Operativo de Inmunización y Certificación
+            </p>
         </div>
-        <div class="home-2">
+
+        <div class="home-2" style="width: auto; height: auto; min-width: 420px; flex-wrap: wrap;">
             <div class="boton-1">
-                <button class="boton-accion-cs"><i class="fa-solid fa-person-circle-plus"></i></button>
-                <p class="texto-boton-home">Añadir</p>
+                <button class="boton-accion-cs" onclick="window.location.href='health-center_2.html'" title="Registrar un nuevo paciente">
+                    <i class="fa-solid fa-person-circle-plus"></i>
+                </button>
+                <p class="texto-boton-home">Añadir Paciente</p>
             </div>
+
             <div class="boton-1">
-                <button class="boton-accion-cs"><i class="fa-solid fa-syringe"></i></button>
-                <p class="texto-boton-home">Ver data</p>
+                <button class="boton-accion-cs" onclick="window.location.href='health-center.html'" title="Consultar historial de vacunas y esquema">
+                    <i class="fa-solid fa-syringe"></i>
+                </button>
+                <p class="texto-boton-home">Ver Vacunas</p>
+            </div>
+
+            <div class="boton-1">
+                <button class="boton-accion-cs" onclick="window.location.href='health-center-gente.html'" title="Emitir y cargar certificado de salud">
+                    <i class="fa-solid fa-file-medical"></i>
+                </button>
+                <p class="texto-boton-home">Certificado Salud</p>
             </div>
         </div>
     </div>

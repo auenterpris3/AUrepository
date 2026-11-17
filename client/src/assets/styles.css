@@ -2,8 +2,8 @@
 body{
     background-color: #ede3bd;
     display: flex;
-    min-height: 100hv;
-    justify-content: center;
+    min-height: 100vh;
+    justify-content: flex-start;
     flex-direction: column;
     margin: 25px;
     gap: 20px;
@@ -14,9 +14,11 @@ header {
     display: flex;
     background-color: #d9c597;
     min-width: auto;
-    padding: 15px;
+    padding: 15px 25px;
     border-radius: 100px;
-    gap: 10px;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(81, 61, 37, 0.15);
 }
 
 h1{
@@ -834,4 +836,154 @@ p.indicador{
     width: 100px;
     height: 80px;
     border-radius: 30px;
+}
+
+/* ==========================================================================
+   NAVEGACIÓN GLOBAL Y COMPONENTES CONECTORES
+   ========================================================================== */
+
+/* Barra de navegación en headers */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+.nav-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #553D25;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.nav-link-btn:hover {
+    background-color: #FF0066;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 0, 102, 0.35);
+}
+
+.nav-link-btn.active {
+    background-color: #FF0066;
+    color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(255, 0, 102, 0.4);
+}
+
+.nav-link-btn.btn-logout {
+    background-color: #FF0066;
+    color: #FFFFFF;
+}
+
+.nav-link-btn.btn-logout:hover {
+    background-color: #c4004e;
+}
+
+.nav-link-btn.btn-secondary {
+    background-color: #ffffff;
+    color: #553D25;
+    border: 2px solid #553D25;
+}
+
+.nav-link-btn.btn-secondary:hover {
+    background-color: #553D25;
+    color: #ffffff;
+}
+
+/* Estilos de botones de roles en login */
+.botonsito {
+    transition: all 0.25s ease;
+}
+
+.botonsito.selected {
+    background-color: #FF0066 !important;
+    color: #ffffff !important;
+    transform: scale(1.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.log-in-links {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.log-in-link {
+    color: #ffffff;
+    text-decoration: underline;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.log-in-link:hover {
+    color: #FFDEE9;
+}
+
+/* Notificación flotante / Toast */
+.au-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #553D25;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+    border-left: 6px solid #FF0066;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Interacción de dosis en consulta */
+.dosis button {
+    transition: all 0.2s ease;
+}
+
+.dosis button.aplicada {
+    background-color: #10b981 !important;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+    color: #ffffff;
+    position: relative;
+}
+
+.dosis button.aplicada::after {
+    content: "✓";
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 30px;
+    display: block;
+    text-align: center;
 }

@@ -1,55 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reporte Global Nacional</title>
+    <title>AU Corporation - Reporte Global Nacional (Master)</title>
     <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header>
-        <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
-        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation</h1>
+        <a href="national-dashboard.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="AU Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Gobernanza Nacional</span></h1>
+        
+        <nav class="header-nav">
+            <a href="national-dashboard.html" class="nav-link-btn active"><i class="fa-solid fa-chart-line"></i> Macro-Estadísticas</a>
+            <a href="../subregion/audit-view.html" class="nav-link-btn"><i class="fa-solid fa-hospital-user"></i> Subregiones</a>
+            <a href="../health-center/health-center_home.html" class="nav-link-btn"><i class="fa-solid fa-hospital"></i> Centros de Salud</a>
+            <a href="settings.html" class="nav-link-btn"><i class="fa-solid fa-gears"></i> Configuración</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
     </header>
 
-    <div class="cajota-master">
-        <h2 class="panel">Panel de Gobernanza y Macro-Estadisticas Nacionales</h2>
+    <div class="cajota-master" style="min-height: auto; max-height: none;">
+        <h2 class="panel">Panel de Gobernanza y Macro-Estadísticas Nacionales</h2>
 
         <div class="tag-container">
             <div class="tag">
-                <p>Dosis Totales</p>
-                <label for="tag"></label>
+                <p style="margin: 0 0 5px 0;">Dosis Totales</p>
+                <span style="font-size: 28px; color: #FF0066; font-weight: bold;">1.428.910</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Esquemas aplicados</p>
             </div>
             <div class="tag2">
-                <p>Cobertura Nacional</p>
-                <label for="tag2"></label>
+                <p style="margin: 0 0 5px 0;">Cobertura Nacional</p>
+                <span style="font-size: 28px; color: #5731E3; font-weight: bold;">88.6%</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Meta poblacional</p>
             </div>
             <div class="tag3">
-                <p>Subregiones</p>
-                <label for="tag3"></label>
+                <p style="margin: 0 0 5px 0;">Subregiones</p>
+                <span style="font-size: 28px; color: #7030A0; font-weight: bold;">24</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Estados sanitarios</p>
             </div>
             <div class="tag4">
-                <p>Centros de Salud</p>
-                <label for="tag4"></label>
+                <p style="margin: 0 0 5px 0;">Centros de Salud</p>
+                <span style="font-size: 28px; color: #10b981; font-weight: bold;">524</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Ambulatorios, CDI y Hospitales</p>
             </div>
         </div>
 
         <div class="button-box">
-            <button class="boton-agg">Agregar Subregion de Salud</button>
-            <button class="boton-ges">Gestionar Catalogo</button>
-            <button class="boton-ges">Configuración de Usuarios</button>
+            <button class="boton-agg" onclick="window.location.href='../subregion/create_health-center.html'">
+                <i class="fa-solid fa-circle-plus"></i> Agregar Nuevo Centro / Subregión
+            </button>
+            <button class="boton-ges" onclick="window.location.href='settings.html#catalogo'">
+                <i class="fa-solid fa-boxes-stacked"></i> Gestionar Catálogo de Vacunas
+            </button>
+            <button class="boton-ges" onclick="window.location.href='settings.html#usuarios'">
+                <i class="fa-solid fa-user-shield"></i> Configuración de Usuarios (RBAC)
+            </button>
         </div>
 
-        <table>
-            <caption><strong>Registro de Auditoria de Seguridad</strong></caption>
+        <table style="width: 100%;">
+            <caption><strong>Registro de Auditoría Forense de Seguridad (Tiempo Real)</strong></caption>
             <thead>
                 <tr>
-                    <td>ID Evento</td>
-                    <td>Fecha y Hora</td>
-                    <td>Usuario</td>
-                    <td>Rol</td>
-                    <td>Accion Ejecutada</td>
-                    <td>Direccion IP</td>
+                    <th>ID Evento</th>
+                    <th>Fecha y Hora</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Acción Ejecutada</th>
+                    <th>Dirección IP</th>
                 </tr>
             </thead>
             <tbody>
@@ -58,23 +79,43 @@
                     <td>2026-10-20 13:45:12</td>
                     <td>admin_master</td>
                     <td>MASTER</td>
-                    <td>Creacion de Subregión</td>
+                    <td>Creación de Subregión Guárico Central</td>
                     <td>192.168.0.11</td>
                 </tr>
                 <tr>
                     <td>LOG-002</td>
-                    <td>2026-10-26 12:10</td>
+                    <td>2026-10-26 12:10:44</td>
                     <td>epidem_miranda</td>
                     <td>SUBREGIÓN</td>
-                    <td>Validación de lotes...</td>
-                    <td>10.0..</td>
+                    <td>Validación y recepción de lote BCG-2026-08</td>
+                    <td>10.0.14.22</td>
+                </tr>
+                <tr>
+                    <td>LOG-003</td>
+                    <td>2026-11-02 09:33:05</td>
+                    <td>operador_cs</td>
+                    <td>COORDINADOR_CS</td>
+                    <td>Emisión de Certificado Médico CERT-2026-0042</td>
+                    <td>192.168.1.105</td>
+                </tr>
+                <tr>
+                    <td>LOG-004</td>
+                    <td>2026-11-09 16:15:20</td>
+                    <td>admin_master</td>
+                    <td>MASTER</td>
+                    <td>Actualización del Esquema Nacional PAI</td>
+                    <td>192.168.0.11</td>
                 </tr>
             </tbody>
         </table>
 
         <div class="functions-menu">
-            <div class="option">Ubicación Geográfica</div>
-            <div class="option">Detalle del Territorio</div>
+            <div class="option" style="cursor: pointer;" onclick="alert('Mapeo Geográfico Sanitario Nacional: Visualizando cobertura en los 24 estados federados.');">
+                <i class="fa-solid fa-map-location-dot"></i> Ubicación Geográfica
+            </div>
+            <div class="option" style="cursor: pointer;" onclick="alert('Detalle de Territorio: Cobertura urbana 91.2%, Cobertura rural e indígena 84.8%.');">
+                <i class="fa-solid fa-earth-americas"></i> Detalle del Territorio
+            </div>
         </div>
     </div>
 </body>
