@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AU Corporation - Control y Auditoría de Inventario Subregional</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="audit-view.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Sub-región Sanitaria</span></h1>
+        
+        <nav class="header-nav">
+            <a href="audit-view.html" class="nav-link-btn"><i class="fa-solid fa-hospital-user"></i> Personal y Centros</a>
+            <a href="mpps-requests.html" class="nav-link-btn"><i class="fa-solid fa-file-signature"></i> Solicitud MPPS</a>
+            <a href="inventory.html" class="nav-link-btn active"><i class="fa-solid fa-boxes-stacked"></i> Inventario Subregional</a>
+            <a href="distribution-analytics.html" class="nav-link-btn"><i class="fa-solid fa-chart-pie"></i> Distribución por Demanda</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
+    </header>
+
+    <div class="cajota-master" style="min-height: auto; max-height: none; gap: 25px;">
+        <!-- Sub-navegación rápida -->
+        <div class="subnav-inventario">
+            <div class="subnav-tabs">
+                <a href="mpps-requests.html" class="subnav-pill">
+                    <i class="fa-solid fa-file-contract"></i> 1. Solicitud Escrita al MPPS (Macro)
+                </a>
+                <a href="inventory.html" class="subnav-pill active">
+                    <i class="fa-solid fa-snowflake"></i> 2. Control y Auditoría de Existencias
+                </a>
+                <a href="distribution-analytics.html" class="subnav-pill">
+                    <i class="fa-solid fa-truck-medical"></i> 3. Logística Asistida por Demanda (Micro)
+                </a>
+            </div>
+            <span class="au-badge au-badge-brown"><i class="fa-solid fa-warehouse"></i> Depósito Regional SUB-GUÁRICO-01</span>
+        </div>
+
+        <h2 class="panel" style="margin: 0;">Control de Inventario, Recepción de Lotes y Auditoría Subregional</h2>
+
+        <!-- Tarjetas de Indicadores Físicos del Almacén Subregional -->
+        <div class="tag-container" style="padding: 0;">
+            <div class="tag">
+                <p style="margin: 0 0 5px 0;">Existencia Física Libre</p>
+                <span id="kpiDisponible" style="font-size: 28px; color: #FF0066; font-weight: bold;">0</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Dosis aptas para despacho</p>
+            </div>
+            <div class="tag2" style="border-left-color: #5731E3;">
+                <p style="margin: 0 0 5px 0;">Dosis Reservadas</p>
+                <span id="kpiReservado" style="font-size: 28px; color: #5731E3; font-weight: bold;">0</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">En órdenes hacia Centros</p>
+            </div>
+            <div class="tag3" style="border-left-color: #10b981;">
+                <p style="margin: 0 0 5px 0;">Lotes Vigentes (+2°C/+8°C)</p>
+                <span id="kpiLotesActivos" style="font-size: 28px; color: #10b981; font-weight: bold;">0</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Cadena de frío certificada</p>
+            </div>
+            <div class="tag4" style="border-left-color: #ef4444;">
+                <p style="margin: 0 0 5px 0;">Alertas de Stock Crítico</p>
+                <span id="kpiAlertasMacro" style="font-size: 28px; color: #ef4444; font-weight: bold;">0</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Requieren oficio al MPPS</p>
+            </div>
+        </div>
+
+        <!-- Dos herramientas operativas: (1) Registrar Lotes Recibidos tras Aprobación MPPS y (2) Actualizar / Auditar Existencias Físicas -->
+        <div class="au-grid-2col">
+            <!-- Panel 1: Registrar Lote Recibido del MPPS -->
+            <form id="formIngresoLoteMpps" class="au-card-white">
+                <h2 style="margin: 0; font-size: 23px;"><i class="fa-solid fa-box-open" style="color: #FF0066;"></i> Registrar Lote Aprobado por MPPS</h2>
+                <p style="margin: 0 0 6px 0; font-family: Helvetica, sans-serif; font-size: 13px; color: #666;">
+                    Incorpore al almacén subregional las existencias físicas recibidas tras la aprobación del oficio central.
+                </p>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-file-signature"></i> Oficio MPPS</span>
+                    <select id="ingresoOficio" required>
+                        <option value="OF-MPPS-GU-2026-016">OF-MPPS-GU-2026-016 (APROBADA_TOTAL)</option>
+                        <option value="OF-MPPS-GU-2026-017">OF-MPPS-GU-2026-017 (APROBADA_PARCIAL)</option>
+                        <option value="OF-MPPS-GU-2026-014">OF-MPPS-GU-2026-014 (REMANENTE)</option>
+                    </select>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-barcode"></i> Código de Lote</span>
+                    <input type="text" id="ingresoCodigoLote" value="LOT-BCG-2026-12A" placeholder="Ej. LOT-BCG-2026-12A" required>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-syringe"></i> Biológico</span>
+                    <select id="ingresoVacuna" required>
+                        <option value="BCG|BCG (Tuberculosis)">BCG - Tuberculosis</option>
+                        <option value="PENTA|Pentavalente (DTP+HepB+Hib)">Pentavalente (DTP+HepB+Hib)</option>
+                        <option value="POLIO|Antipolio Oral/IPV">Antipolio Oral/IPV</option>
+                        <option value="SRP|Trivalente Viral (SRP)">Trivalente Viral (SRP)</option>
+                        <option value="FA|Antiamarílica (Fiebre Amarilla)">Antiamarílica (FA)</option>
+                        <option value="TT|Toxoide Tetánico">Toxoide Tetánico (TT)</option>
+                    </select>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-industry"></i> Fabricante</span>
+                    <input type="text" id="ingresoFabricante" value="Serum Institute / Fondo Rotatorio OPS" required>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-calendar-xmark"></i> Vencimiento</span>
+                    <input type="date" id="ingresoVencimiento" value="2028-04-30" required>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-temperature-low"></i> Cámara y Temp.</span>
+                    <select id="ingresoCamara" required>
+                        <option value="Cámara Fría A (+4.2°C)">Cámara Fría A - Depósito Central (+4.2°C)</option>
+                        <option value="Cámara Fría B (+3.8°C)">Cámara Fría B - Biológicos Virales (+3.8°C)</option>
+                        <option value="Congelador PAI (-18.0°C)">Congelador PAI - Polio Oral (-18.0°C)</option>
+                    </select>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-cubes"></i> Dosis Recibidas</span>
+                    <input type="number" id="ingresoCantidad" min="10" step="10" value="2500" required>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-bell"></i> Umbral Mínimo</span>
+                    <input type="number" id="ingresoMinimo" min="50" step="50" value="500" required>
+                </div>
+
+                <div class="button-box" style="margin-top: 6px; justify-content: center;">
+                    <button type="submit" class="cargar" style="width: auto; padding: 0 26px;">
+                        <i class="fa-solid fa-download"></i> Incorporar Lote
+                    </button>
+                    <button type="reset" class="limpiar" style="width: auto; padding: 0 20px;">Limpiar</button>
+                </div>
+            </form>
+
+            <!-- Panel 2: Actualizar y Auditar Existencias Físicas (Arqueo / Ajuste / Merma) -->
+            <form id="formAuditoriaLote" class="au-card-white">
+                <h2 style="margin: 0; font-size: 23px;"><i class="fa-solid fa-clipboard-check" style="color: #5731E3;"></i> Actualizar y Auditar Existencia Física</h2>
+                <p style="margin: 0 0 6px 0; font-family: Helvetica, sans-serif; font-size: 13px; color: #666;">
+                    Ejecute conteo físico en almacén, ajuste diferencias de inventario, actualice umbrales o registre mermas auditadas.
+                </p>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-vial"></i> Lote a Auditar</span>
+                    <select id="auditSelectLote" onchange="cargarDatosLoteAuditoria()" required>
+                    </select>
+                </div>
+
+                <div class="au-card-sand" style="padding: 14px 18px; font-family: Helvetica, sans-serif; font-size: 13px;">
+                    <div id="resumenLoteSeleccionado">
+                        Seleccione un lote para visualizar su saldo contable actual y ubicación en cámara fría.
+                    </div>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-sliders"></i> Tipo Operación</span>
+                    <select id="auditTipoOperacion" onchange="cambiarModoOperacion()" required>
+                        <option value="AJUSTE_INVENTARIO">Arqueo / Actualización de Conteo Físico</option>
+                        <option value="MERMA_CADENA_FRIO">Baja Parcial por Merma / Cadena de Frío</option>
+                        <option value="CAMBIO_CUARENTENA">Cambiar Estatus (Activo / Cuarentena)</option>
+                    </select>
+                </div>
+
+                <div class="au-pill-field" id="campoCantidadAuditWrap">
+                    <span class="au-pill-label" id="labelCantidadAudit"><i class="fa-solid fa-calculator"></i> Conteo Físico Real</span>
+                    <input type="number" id="auditCantidadReal" min="0" value="420" required>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-temperature-half"></i> Temp. Verificada</span>
+                    <input type="text" id="auditTemp" value="+4.1 °C (Dentro de rango +2/+8°C)" required>
+                </div>
+
+                <div class="au-textarea-box">
+                    <label for="auditObservacion"><i class="fa-solid fa-shield-halved"></i> Acta / Justificación de Auditoría Subregional</label>
+                    <textarea id="auditObservacion" required placeholder="Detalle el motivo del ajuste físico, acta de conteo o incidencia de cadena de frío...">Verificación física quincenal de existencias en Cámara Fría A conforme a guía de recepción MPPS.</textarea>
+                </div>
+
+                <div class="button-box" style="margin-top: 6px; justify-content: center;">
+                    <button type="submit" class="boton-agg" style="padding: 14px 26px; border-radius: 50px;">
+                        <i class="fa-solid fa-check-double"></i> Aplicar y Auditar en Kardex
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tabla de Existencias Físicas Subregionales por Lote -->
+        <div class="au-filter-bar">
+            <div style="font-family: Helvetica, sans-serif; font-weight: bold; color: #553D25;">
+                <i class="fa-solid fa-snowflake" style="color: #FF0066;"></i> Inventario Físico de Lotes en Instalaciones de la Subregión:
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="subnav-pill active" id="btnFiltroTodos" onclick="filtrarInventario('TODOS', this)">Todos los Lotes</button>
+                <button type="button" class="subnav-pill" onclick="filtrarInventario('CRITICO', this)">Alertas Stock Crítico</button>
+                <button type="button" class="subnav-pill" onclick="filtrarInventario('CUARENTENA', this)">En Cuarentena</button>
+            </div>
+        </div>
+
+        <div class="au-table-wrap">
+            <table>
+                <caption><strong>Existencias Físicas por Lote en Almacén Subregional (SUB-GUÁRICO-01)</strong></caption>
+                <thead>
+                    <tr>
+                        <th>Código de Lote</th>
+                        <th>Biológico</th>
+                        <th>Oficio Origen MPPS</th>
+                        <th>Ubicación y Cadena Frío</th>
+                        <th>Vencimiento</th>
+                        <th>Recibido</th>
+                        <th>Disponible</th>
+                        <th>Reservado</th>
+                        <th>Estado de Stock</th>
+                        <th>Acción Rápida</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaLotesSubregion">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bitácora Kardex Auditable de Movimientos de Inventario -->
+        <div class="au-filter-bar">
+            <div style="font-family: Helvetica, sans-serif; font-weight: bold; color: #553D25;">
+                <i class="fa-solid fa-book-medical" style="color: #5731E3;"></i> Kardex de Auditoría y Trazabilidad de Lotes (<code>movimientos_inventario</code>):
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="subnav-pill active" onclick="filtrarKardex('TODOS', this)">Todos</button>
+                <button type="button" class="subnav-pill" onclick="filtrarKardex('INGRESO_MPPS', this)">Ingresos MPPS</button>
+                <button type="button" class="subnav-pill" onclick="filtrarKardex('DESPACHO_A_CENTRO', this)">Despachos Micro</button>
+                <button type="button" class="subnav-pill" onclick="filtrarKardex('AUDITORIA', this)">Ajustes / Mermas</button>
+            </div>
+        </div>
+
+        <div class="au-table-wrap">
+            <table>
+                <caption><strong>Bitácora Forense de Movimientos y Auditoría de Existencias Subregionales</strong></caption>
+                <thead>
+                    <tr>
+                        <th>ID Kardex</th>
+                        <th>Fecha y Hora</th>
+                        <th>Tipo de Movimiento</th>
+                        <th>Lote / Vacuna</th>
+                        <th>Variación</th>
+                        <th>Referencia</th>
+                        <th>Auditor Responsable</th>
+                        <th>Observación Técnica</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaKardex">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script>
+        let lotesSubregion = [
+            {
+                lote: 'LOT-PENTA-26-04',
+                codigoVacuna: 'PENTA',
+                vacuna: 'Pentavalente (DTP+HepB+Hib)',
+                oficio: 'OF-MPPS-GU-2026-012',
+                ubicacion: 'Cámara Fría A (+4.2°C)',
+                vencimiento: '2027-09-30',
+                recibido: 2500,
+                disponible: 420,
+                reservado: 180,
+                minimo: 600,
+                estatus: 'ACTIVO'
+            },
+            {
+                lote: 'LOT-BCG-26-08',
+                codigoVacuna: 'BCG',
+                vacuna: 'BCG (Tuberculosis)',
+                oficio: 'OF-MPPS-GU-2026-011',
+                ubicacion: 'Cámara Fría A (+4.0°C)',
+                vencimiento: '2027-06-15',
+                recibido: 1800,
+                disponible: 180,
+                reservado: 50,
+                minimo: 400,
+                estatus: 'ACTIVO'
+            },
+            {
+                lote: 'LOT-POLIO-26-09',
+                codigoVacuna: 'POLIO',
+                vacuna: 'Antipolio Oral/IPV',
+                oficio: 'OF-MPPS-GU-2026-013',
+                ubicacion: 'Congelador PAI (-18.0°C)',
+                vencimiento: '2028-01-20',
+                recibido: 3000,
+                disponible: 1450,
+                reservado: 200,
+                minimo: 500,
+                estatus: 'ACTIVO'
+            },
+            {
+                lote: 'LOT-TT-26-10',
+                codigoVacuna: 'TT',
+                vacuna: 'Toxoide Tetánico',
+                oficio: 'OF-MPPS-GU-2026-014',
+                ubicacion: 'Cámara Fría B (+3.8°C)',
+                vencimiento: '2028-05-10',
+                recibido: 3200,
+                disponible: 2140,
+                reservado: 160,
+                minimo: 500,
+                estatus: 'ACTIVO'
+            },
+            {
+                lote: 'LOT-SRP-26-05',
+                codigoVacuna: 'SRP',
+                vacuna: 'Trivalente Viral (SRP)',
+                oficio: 'OF-MPPS-GU-2026-010',
+                ubicacion: 'Cámara Fría B (+3.9°C)',
+                vencimiento: '2027-04-12',
+                recibido: 1500,
+                disponible: 310,
+                reservado: 0,
+                minimo: 450,
+                estatus: 'CUARENTENA'
+            }
+        ];
+
+        let movimientosKardex = [
+            {
+                id: 'KDX-0904',
+                fecha: '2026-11-28 14:20',
+                tipo: 'DESPACHO_A_CENTRO',
+                lote: 'LOT-PENTA-26-04 (Pentavalente)',
+                variacion: -350,
+                referencia: 'DIST-2026-0041 -> Hospital Ranuárez',
+                usuario: 'epidem_miranda',
+                obs: 'Despacho asistido por demanda demográfica (+4.5°C).'
+            },
+            {
+                id: 'KDX-0903',
+                fecha: '2026-11-22 09:15',
+                tipo: 'AJUSTE_INVENTARIO',
+                lote: 'LOT-SRP-26-05 (Trivalente Viral)',
+                variacion: -15,
+                referencia: 'ACTA-AUD-2026-11',
+                usuario: 'epidem_miranda',
+                obs: 'Lote colocado preventivamente en cuarentena tras variación térmica en traslado.'
+            },
+            {
+                id: 'KDX-0902',
+                fecha: '2026-11-12 11:05',
+                tipo: 'DESPACHO_A_CENTRO',
+                lote: 'LOT-POLIO-26-09 (Antipolio)',
+                variacion: -480,
+                referencia: 'DIST-2026-0038 -> CDI Che Guevara',
+                usuario: 'epidem_miranda',
+                obs: 'Cobertura infantil parroquia San Juan de los Morros.'
+            },
+            {
+                id: 'KDX-0901',
+                fecha: '2026-10-26 12:10',
+                tipo: 'INGRESO_MPPS',
+                lote: 'LOT-TT-26-10 (Toxoide Tetánico)',
+                variacion: 3200,
+                referencia: 'OF-MPPS-GU-2026-014',
+                usuario: 'epidem_miranda',
+                obs: 'Recepción física conforme de lote aprobado por el Ente Maestro MPPS.'
+            }
+        ];
+
+        let filtroInvActual = 'TODOS';
+        let filtroKdxActual = 'TODOS';
+
+        function actualizarKPIs() {
+            const disp = lotesSubregion.filter(l => l.estatus === 'ACTIVO').reduce((a, b) => a + b.disponible, 0);
+            const res = lotesSubregion.reduce((a, b) => a + b.reservado, 0);
+            const activos = lotesSubregion.filter(l => l.estatus === 'ACTIVO').length;
+            const criticos = lotesSubregion.filter(l => l.disponible <= l.minimo).length;
+
+            document.getElementById('kpiDisponible').textContent = disp.toLocaleString('es-VE');
+            document.getElementById('kpiReservado').textContent = res.toLocaleString('es-VE');
+            document.getElementById('kpiLotesActivos').textContent = activos;
+            document.getElementById('kpiAlertasMacro').textContent = criticos;
+        }
+
+        function renderizarTablaLotes() {
+            const tbody = document.getElementById('tablaLotesSubregion');
+            const selectAudit = document.getElementById('auditSelectLote');
+            const valorPrevio = selectAudit.value;
+
+            tbody.innerHTML = '';
+            selectAudit.innerHTML = '';
+
+            lotesSubregion.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.lote;
+                opt.textContent = `${item.lote} — ${item.vacuna} (Disp: ${item.disponible})`;
+                selectAudit.appendChild(opt);
+            });
+
+            if (valorPrevio && lotesSubregion.some(l => l.lote === valorPrevio)) {
+                selectAudit.value = valorPrevio;
+            }
+            cargarDatosLoteAuditoria();
+
+            const filtrados = lotesSubregion.filter(item => {
+                if (filtroInvActual === 'CRITICO') return item.disponible <= item.minimo;
+                if (filtroInvActual === 'CUARENTENA') return item.estatus === 'CUARENTENA';
+                return true;
+            });
+
+            filtrados.forEach(item => {
+                const esCritico = item.disponible <= item.minimo;
+                let badgeHtml = '<span class="au-badge au-badge-ok">ÓPTIMO</span>';
+                if (item.estatus === 'CUARENTENA') {
+                    badgeHtml = '<span class="au-badge au-badge-warn">CUARENTENA</span>';
+                } else if (esCritico) {
+                    badgeHtml = `<span class="au-badge au-badge-danger">BAJO UMBRAL (${item.minimo})</span>`;
+                }
+
+                const accionHtml = esCritico
+                    ? `<a href="mpps-requests.html" class="nav-link-btn" style="padding:5px 10px; font-size:11px; background-color:#FF0066;"><i class="fa-solid fa-file-signature"></i> Pedir a MPPS</a>`
+                    : `<button type="button" class="nav-link-btn" style="padding:5px 10px; font-size:11px;" onclick="focalizarAuditoria('${item.lote}')"><i class="fa-solid fa-magnifying-glass"></i> Auditar</button>`;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${item.lote}</strong></td>
+                    <td>${item.vacuna}</td>
+                    <td>${item.oficio}</td>
+                    <td>${item.ubicacion}</td>
+                    <td>${item.vencimiento}</td>
+                    <td>${item.recibido.toLocaleString('es-VE')}</td>
+                    <td><strong>${item.disponible.toLocaleString('es-VE')}</strong></td>
+                    <td>${item.reservado.toLocaleString('es-VE')}</td>
+                    <td>${badgeHtml}</td>
+                    <td>${accionHtml}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            actualizarKPIs();
+        }
+
+        function renderizarKardex() {
+            const tbody = document.getElementById('tablaKardex');
+            tbody.innerHTML = '';
+
+            const filtrados = movimientosKardex.filter(m => {
+                if (filtroKdxActual === 'TODOS') return true;
+                if (filtroKdxActual === 'AUDITORIA') {
+                    return m.tipo === 'AJUSTE_INVENTARIO' || m.tipo === 'MERMA_CADENA_FRIO' || m.tipo === 'CAMBIO_CUARENTENA';
+                }
+                return m.tipo === filtroKdxActual;
+            });
+
+            filtrados.forEach(m => {
+                let badgeClass = 'au-badge-info';
+                if (m.tipo === 'INGRESO_MPPS') badgeClass = 'au-badge-ok';
+                if (m.tipo === 'MERMA_CADENA_FRIO') badgeClass = 'au-badge-danger';
+                if (m.tipo === 'AJUSTE_INVENTARIO' || m.tipo === 'CAMBIO_CUARENTENA') badgeClass = 'au-badge-warn';
+
+                const signo = m.variacion > 0 ? `+${m.variacion.toLocaleString('es-VE')}` : m.variacion.toLocaleString('es-VE');
+                const colorVar = m.variacion > 0 ? '#065f46' : (m.variacion < 0 ? '#be123c' : '#553D25');
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${m.id}</strong></td>
+                    <td>${m.fecha}</td>
+                    <td><span class="au-badge ${badgeClass}">${m.tipo}</span></td>
+                    <td>${m.lote}</td>
+                    <td style="font-weight:bold; color:${colorVar};">${signo} dosis</td>
+                    <td>${m.referencia}</td>
+                    <td>${m.usuario}</td>
+                    <td>${m.obs}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function cargarDatosLoteAuditoria() {
+            const codigo = document.getElementById('auditSelectLote').value;
+            const loteObj = lotesSubregion.find(l => l.lote === codigo);
+            if (!loteObj) return;
+            document.getElementById('resumenLoteSeleccionado').innerHTML =
+                `<strong>${loteObj.vacuna}</strong> | Ubicación: <strong>${loteObj.ubicacion}</strong><br>
+                 Saldo actual en sistema: <strong>${loteObj.disponible.toLocaleString('es-VE')} dosis libres</strong> | Estatus: <strong>${loteObj.estatus}</strong>`;
+            if (document.getElementById('auditTipoOperacion').value === 'AJUSTE_INVENTARIO') {
+                document.getElementById('auditCantidadReal').value = loteObj.disponible;
+            }
+        }
+
+        function cambiarModoOperacion() {
+            const modo = document.getElementById('auditTipoOperacion').value;
+            const wrap = document.getElementById('campoCantidadAuditWrap');
+            const label = document.getElementById('labelCantidadAudit');
+            const input = document.getElementById('auditCantidadReal');
+
+            if (modo === 'CAMBIO_CUARENTENA') {
+                wrap.style.display = 'none';
+                input.required = false;
+            } else {
+                wrap.style.display = 'flex';
+                input.required = true;
+                if (modo === 'MERMA_CADENA_FRIO') {
+                    label.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Dosis en Merma';
+                    input.value = 10;
+                } else {
+                    label.innerHTML = '<i class="fa-solid fa-calculator"></i> Conteo Físico Real';
+                    cargarDatosLoteAuditoria();
+                }
+            }
+        }
+
+        function focalizarAuditoria(codigoLote) {
+            document.getElementById('auditSelectLote').value = codigoLote;
+            cargarDatosLoteAuditoria();
+            document.getElementById('formAuditoriaLote').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function filtrarInventario(modo, btn) {
+            filtroInvActual = modo;
+            btn.parentElement.querySelectorAll('.subnav-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderizarTablaLotes();
+        }
+
+        function filtrarKardex(modo, btn) {
+            filtroKdxActual = modo;
+            btn.parentElement.querySelectorAll('.subnav-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderizarKardex();
+        }
+
+        function mostrarToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'au-toast';
+            toast.innerHTML = `<i class="fa-solid fa-boxes-packing" style="color:#10b981; font-size:20px;"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4200);
+        }
+
+        // Registrar recepción de lote aprobado por MPPS
+        document.getElementById('formIngresoLoteMpps').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const oficio = document.getElementById('ingresoOficio').value;
+            const loteCodigo = document.getElementById('ingresoCodigoLote').value.trim().toUpperCase();
+            const vacPartes = document.getElementById('ingresoVacuna').value.split('|');
+            const ubicacion = document.getElementById('ingresoCamara').value;
+            const vencimiento = document.getElementById('ingresoVencimiento').value;
+            const cantidad = parseInt(document.getElementById('ingresoCantidad').value, 10);
+            const minimo = parseInt(document.getElementById('ingresoMinimo').value, 10);
+
+            const existente = lotesSubregion.find(l => l.lote === loteCodigo);
+            if (existente) {
+                existente.recibido += cantidad;
+                existente.disponible += cantidad;
+                existente.estatus = 'ACTIVO';
+            } else {
+                lotesSubregion.unshift({
+                    lote: loteCodigo,
+                    codigoVacuna: vacPartes[0],
+                    vacuna: vacPartes[1],
+                    oficio: oficio,
+                    ubicacion: ubicacion,
+                    vencimiento: vencimiento,
+                    recibido: cantidad,
+                    disponible: cantidad,
+                    reservado: 0,
+                    minimo: minimo,
+                    estatus: 'ACTIVO'
+                });
+            }
+
+            movimientosKardex.unshift({
+                id: `KDX-0${905 + movimientosKardex.length}`,
+                fecha: '2026-12-02 12:05',
+                tipo: 'INGRESO_MPPS',
+                lote: `${loteCodigo} (${vacPartes[1]})`,
+                variacion: cantidad,
+                referencia: oficio,
+                usuario: 'epidem_miranda',
+                obs: `Ingreso físico aprobado por MPPS en ${ubicacion}.`
+            });
+
+            renderizarTablaLotes();
+            renderizarKardex();
+            mostrarToast(`Lote ${loteCodigo} (+${cantidad.toLocaleString('es-VE')} dosis) registrado y auditado en Kardex.`);
+        });
+
+        // Actualizar / Auditar existencias físicas
+        document.getElementById('formAuditoriaLote').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const loteCodigo = document.getElementById('auditSelectLote').value;
+            const loteObj = lotesSubregion.find(l => l.lote === loteCodigo);
+            if (!loteObj) return;
+
+            const modo = document.getElementById('auditTipoOperacion').value;
+            const obs = document.getElementById('auditObservacion').value.trim();
+            const temp = document.getElementById('auditTemp').value.trim();
+            let variacion = 0;
+
+            if (modo === 'AJUSTE_INVENTARIO') {
+                const nuevoConteo = parseInt(document.getElementById('auditCantidadReal').value, 10);
+                variacion = nuevoConteo - loteObj.disponible;
+                loteObj.disponible = nuevoConteo;
+            } else if (modo === 'MERMA_CADENA_FRIO') {
+                const merma = parseInt(document.getElementById('auditCantidadReal').value, 10);
+                const descuento = Math.min(merma, loteObj.disponible);
+                variacion = -descuento;
+                loteObj.disponible -= descuento;
+            } else if (modo === 'CAMBIO_CUARENTENA') {
+                loteObj.estatus = loteObj.estatus === 'CUARENTENA' ? 'ACTIVO' : 'CUARENTENA';
+                variacion = 0;
+            }
+
+            movimientosKardex.unshift({
+                id: `KDX-0${905 + movimientosKardex.length}`,
+                fecha: '2026-12-02 12:08',
+                tipo: modo,
+                lote: `${loteObj.lote} (${loteObj.vacuna})`,
+                variacion: variacion,
+                referencia: `AUD-SUB-2026 (${temp})`,
+                usuario: 'epidem_miranda',
+                obs: obs
+            });
+
+            renderizarTablaLotes();
+            renderizarKardex();
+            mostrarToast(`Auditoría aplicada sobre ${loteObj.lote}. Movimiento registrado en Kardex.`);
+        });
+
+        // Detectar si viene redirigido desde un oficio específico aprobado
+        const urlParams = new URLSearchParams(window.location.search);
+        const oficioParam = urlParams.get('oficio');
+        if (oficioParam) {
+            const sel = document.getElementById('ingresoOficio');
+            if ([...sel.options].some(o => o.value === oficioParam)) {
+                sel.value = oficioParam;
+            }
+        }
+
+        renderizarTablaLotes();
+        renderizarKardex();
+    </script>
+</body>
+</html>

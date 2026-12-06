@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AU Corporation - Logística de Distribución Asistida por Demanda</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="audit-view.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Sub-región Sanitaria</span></h1>
+        
+        <nav class="header-nav">
+            <a href="audit-view.html" class="nav-link-btn"><i class="fa-solid fa-hospital-user"></i> Personal y Centros</a>
+            <a href="mpps-requests.html" class="nav-link-btn"><i class="fa-solid fa-file-signature"></i> Solicitud MPPS</a>
+            <a href="inventory.html" class="nav-link-btn"><i class="fa-solid fa-boxes-stacked"></i> Inventario Subregional</a>
+            <a href="distribution-analytics.html" class="nav-link-btn active"><i class="fa-solid fa-chart-pie"></i> Distribución por Demanda</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
+    </header>
+
+    <div class="cajota-master" style="min-height: auto; max-height: none; gap: 25px;">
+        <!-- Sub-navegación de las 3 reglas -->
+        <div class="subnav-inventario">
+            <div class="subnav-tabs">
+                <a href="mpps-requests.html" class="subnav-pill">
+                    <i class="fa-solid fa-file-contract"></i> 1. Solicitud Escrita al MPPS (Macro)
+                </a>
+                <a href="inventory.html" class="subnav-pill">
+                    <i class="fa-solid fa-snowflake"></i> 2. Control y Auditoría de Existencias
+                </a>
+                <a href="distribution-analytics.html" class="subnav-pill active">
+                    <i class="fa-solid fa-truck-medical"></i> 3. Logística Asistida por Demanda (Micro)
+                </a>
+            </div>
+            <span class="au-badge au-badge-brown"><i class="fa-solid fa-chart-network"></i> Motor Demográfico SUB-GUÁRICO-01</span>
+        </div>
+
+        <h2 class="panel" style="margin: 0;">Logística de Distribución y Despacho Asistido por Demanda Territorial</h2>
+
+        <div class="mecanismo-banner" style="border-left-color: #5731E3;">
+            <div>
+                <strong style="font-size: 16px; color: #5731E3;"><i class="fa-solid fa-people-group"></i> Motor Analítico Territorial (Subregión &rarr; Centros de Salud Subordinados):</strong>
+                <p style="margin: 6px 0 0 0; font-size: 14px; line-height: 1.45;">
+                    A diferencia del oficio escrito formal dirigido al MPPS, la distribución interna procesa digitalmente la <strong>Densidad Demográfica (hab/km<sup>2</sup>)</strong> y la <strong>Tasa de Población Objetivo (%)</strong> de la parroquia de cada Centro de Salud para calcular cuotas óptimas, eficientes y equitativas sin exceder su cadena de frío.
+                </p>
+            </div>
+            <a href="../health-center/center-inventory.html" class="nav-link-btn btn-secondary">
+                <i class="fa-solid fa-hospital"></i> Ver Recepción en Centro Salud
+            </a>
+        </div>
+
+        <!-- Controles del Motor Analítico Territorial -->
+        <div class="au-card-white" style="padding: 22px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: center;">
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-vial-virus"></i> Biológico PAI</span>
+                    <select id="selectBiologicoAnalitico" onchange="recalcularDistribucion()">
+                        <option value="POLIO">Antipolio Oral/IPV (Cohorte Infantil 0-5)</option>
+                        <option value="TT">Toxoide Tetánico (Población General / Laboral)</option>
+                        <option value="PENTA">Pentavalente (Cohorte Infantil 0-5 — Stock Bajo)</option>
+                        <option value="BCG">BCG Neonatal (Recién Nacidos — Stock Bajo)</option>
+                    </select>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-sliders"></i> Criterio Equidad</span>
+                    <select id="selectCriterioEquidad" onchange="recalcularDistribucion()">
+                        <option value="BALANCEADO">Equilibrado (60% Tasa Objetivo / 40% Densidad)</option>
+                        <option value="TASA_OBJETIVO">Priorizar Tasa de Población Objetivo (80% / 20%)</option>
+                        <option value="ALTA_DENSIDAD">Priorizar Alta Densidad Demográfica (35% / 65%)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="boton-agg" style="padding: 13px 22px; border-radius: 40px;" onclick="despacharPlanOptimoCompleto()">
+                        <i class="fa-solid fa-bolt"></i> Ejecutar Despacho Equitativo Sugerido
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPIs Dinámicos del Cálculo Demográfico -->
+        <div class="tag-container" style="padding: 0;">
+            <div class="tag">
+                <p style="margin: 0 0 5px 0;">Stock Subregional Activo</p>
+                <span id="kpiStockSub" style="font-size: 28px; color: #FF0066; font-weight: bold;">1.450</span>
+                <p id="kpiLoteSub" style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Lote: LOT-POLIO-26-09</p>
+            </div>
+            <div class="tag2" style="border-left-color: #5731E3;">
+                <p style="margin: 0 0 5px 0;">Demanda Neta Territorial</p>
+                <span id="kpiDemandaTerritorial" style="font-size: 28px; color: #5731E3; font-weight: bold;">1.240</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Población objetivo no cubierta</p>
+            </div>
+            <div class="tag3" style="border-left-color: #10b981;">
+                <p style="margin: 0 0 5px 0;">Dosis Óptimas a Despachar</p>
+                <span id="kpiTotalSugerido" style="font-size: 28px; color: #10b981; font-weight: bold;">1.240</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Asignación asistida equitativa</p>
+            </div>
+            <div class="tag4" id="cardDictamenGlobal" style="border-left-color: #10b981;">
+                <p style="margin: 0 0 5px 0;">Factibilidad de Stock</p>
+                <span id="kpiFactibilidadEstado" style="font-size: 22px; color: #10b981; font-weight: bold;">100% CUBIERTO</span>
+                <p id="kpiFactibilidadSub" style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Suficiente en almacén regional</p>
+            </div>
+        </div>
+
+        <!-- Alerta dinámica cuando la demanda supera el stock subregional (conecta Regla 3 con Regla 1) -->
+        <div id="alertaDeficitMacro" class="mecanismo-banner" style="display: none; background-color: #fff1f2; border-left-color: #be123c;">
+            <div>
+                <strong style="color: #be123c; font-size: 15px;"><i class="fa-solid fa-triangle-exclamation"></i> Déficit Detectado por Demanda Demográfica (`requiere_reabastecimiento_macro = TRUE`):</strong>
+                <p id="textoDeficitMacro" style="margin: 5px 0 0 0; font-size: 13px; color: #553D25;"></p>
+            </div>
+            <a href="mpps-requests.html" class="nav-link-btn" style="background-color: #FF0066;">
+                <i class="fa-solid fa-file-signature"></i> Emitir Oficio Escrito al MPPS
+            </a>
+        </div>
+
+        <!-- Matriz Analítica Territorial por Centro de Salud -->
+        <div class="au-table-wrap">
+            <table>
+                <caption><strong>Matriz Analítica de Variables Territoriales y Asignación Equitativa por Centro de Salud</strong></caption>
+                <thead>
+                    <tr>
+                        <th>Centro de Salud Subordinado</th>
+                        <th>Parroquia / Territorio</th>
+                        <th>Densidad Demográfica</th>
+                        <th>Tasa Población Objetivo</th>
+                        <th>Brecha Susceptible</th>
+                        <th>Stock / Frío Centro</th>
+                        <th>Índice Prioridad</th>
+                        <th>Cuota Óptima Sugerida</th>
+                        <th>Dictamen y Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaMatrizTerritorial">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Formulario Individual de Orden de Despacho + Historial de Distribuciones -->
+        <div class="au-grid-2col">
+            <form id="formDespachoIndividual" class="au-card-white">
+                <h2 style="margin: 0; font-size: 23px;"><i class="fa-solid fa-truck-fast" style="color: #FF0066;"></i> Emitir Orden de Despacho a Centro</h2>
+                <p style="margin: 0 0 6px 0; font-family: Helvetica, sans-serif; font-size: 13px; color: #666;">
+                    Ajuste o confirme la cuota asistida calculada por el motor demográfico y registre la cadena de frío de salida.
+                </p>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-hospital"></i> Centro Destino</span>
+                    <select id="despCentro" onchange="sincronizarFormularioCentro()" required>
+                    </select>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-barcode"></i> Lote Vigente</span>
+                    <input type="text" id="despLote" readonly value="LOT-POLIO-26-09">
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-chart-simple"></i> Cuota Sugerida</span>
+                    <input type="text" id="despSugeridaInfo" readonly value="410 dosis (Factibilidad: 94%)">
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-boxes-packing"></i> Dosis a Enviar</span>
+                    <input type="number" id="despCantidad" min="10" step="5" value="410" required>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-temperature-arrow-down"></i> Temp. Termo (°C)</span>
+                    <input type="number" id="despTemperatura" step="0.1" min="-25" max="8" value="4.2" required>
+                </div>
+
+                <div class="button-box" style="margin-top: 8px; justify-content: center;">
+                    <button type="submit" class="cargar" style="width: auto; padding: 0 26px;">
+                        <i class="fa-solid fa-paper-plane"></i> Autorizar Despacho
+                    </button>
+                </div>
+            </form>
+
+            <!-- Resumen Metodológico + Órdenes de Distribución Recientes -->
+            <div class="au-card-white">
+                <h2 style="margin: 0; font-size: 23px;"><i class="fa-solid fa-clipboard-list" style="color: #5731E3;"></i> Órdenes de Distribución Emitidas</h2>
+                <div class="au-card-sand" style="padding: 14px 16px; font-family: Helvetica, sans-serif; font-size: 13px;">
+                    <strong>Fórmula de Optimización Territorial AU:</strong><br>
+                    El peso de asignación <strong>W<sub>i</sub></strong> combina la <em>Tasa de Población Objetivo</em> (<strong>T<sub>i</sub></strong>) y la <em>Densidad Demográfica</em> normalizada (<strong>D<sub>i</sub></strong>), distribuyendo proporcionalmente el lote activo sobre la brecha vacunal de cada parroquia sin superar el tope de refrigeración local.
+                </div>
+
+                <div class="au-table-wrap">
+                    <table style="font-size: 13px;">
+                        <thead>
+                            <tr>
+                                <th>Orden</th>
+                                <th>Centro de Salud</th>
+                                <th>Lote / Dosis</th>
+                                <th>Temp.</th>
+                                <th>Estatus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaOrdenesEmitidas">
+                            <tr>
+                                <td><strong>DIST-2026-0041</strong></td>
+                                <td>Hospital Ranuárez Balza</td>
+                                <td>LOT-PENTA-26-04 (350)</td>
+                                <td>+4.5°C</td>
+                                <td><span class="au-badge au-badge-info">EN_TRANSITO</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>DIST-2026-0040</strong></td>
+                                <td>CDI Che Guevara</td>
+                                <td>LOT-TT-26-10 (420)</td>
+                                <td>+4.0°C</td>
+                                <td><span class="au-badge au-badge-ok">RECIBIDA</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>DIST-2026-0039</strong></td>
+                                <td>Ambulatorio Central</td>
+                                <td>LOT-POLIO-26-09 (290)</td>
+                                <td>-15.0°C</td>
+                                <td><span class="au-badge au-badge-ok">RECIBIDA</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script>
+        const catalogoSubregional = {
+            POLIO: { nombre: 'Antipolio Oral/IPV', lote: 'LOT-POLIO-26-09', stock: 1450, tempDefault: -15.0, factorTasa: 1.0 },
+            TT:    { nombre: 'Toxoide Tetánico', lote: 'LOT-TT-26-10', stock: 2140, tempDefault: 4.1, factorTasa: 1.35 },
+            PENTA: { nombre: 'Pentavalente (DTP+HepB+Hib)', lote: 'LOT-PENTA-26-04', stock: 420, tempDefault: 4.2, factorTasa: 1.05 },
+            BCG:   { nombre: 'BCG Neonatal', lote: 'LOT-BCG-26-08', stock: 180, tempDefault: 4.0, factorTasa: 0.55 }
+        };
+
+        // Datos territoriales de los Centros de Salud subordinados (Parroquia, Población, Superficie km², Tasa base %)
+        const centrosTerritoriales = [
+            {
+                id: 'CS-01',
+                nombre: 'Hospital Ranuárez Balza',
+                parroquia: 'San Juan (Casco Urbano)',
+                poblacionTotal: 68400,
+                superficieKm2: 52, // 1.315 hab/km² (Alta densidad)
+                tasaBasePct: 9.4,
+                coberturaActualPct: 68.0,
+                stockCentro: 85,
+                capacidadFrio: 700
+            },
+            {
+                id: 'CS-02',
+                nombre: 'CDI Che Guevara',
+                parroquia: 'San Juan (Sector Centro-Sur)',
+                poblacionTotal: 46200,
+                superficieKm2: 44, // 1.050 hab/km² (Alta densidad)
+                tasaBasePct: 8.8,
+                coberturaActualPct: 72.5,
+                stockCentro: 60,
+                capacidadFrio: 550
+            },
+            {
+                id: 'CS-03',
+                nombre: 'Ambulatorio Central Calabozo',
+                parroquia: 'Calabozo Urbano',
+                poblacionTotal: 51900,
+                superficieKm2: 118, // 440 hab/km² (Densidad media)
+                tasaBasePct: 8.2,
+                coberturaActualPct: 74.0,
+                stockCentro: 70,
+                capacidadFrio: 500
+            },
+            {
+                id: 'CS-04',
+                nombre: 'Clínica Popular Cantagallo',
+                parroquia: 'Parroquia Rural Cantagallo',
+                poblacionTotal: 14800,
+                superficieKm2: 310, // 48 hab/km² (Dispersión rural - equidad territorial)
+                tasaBasePct: 11.2,
+                coberturaActualPct: 58.0,
+                stockCentro: 20,
+                capacidadFrio: 350
+            }
+        ];
+
+        let ultimoCalculo = [];
+        let contadorOrden = 42;
+
+        function recalcularDistribucion() {
+            const codBio = document.getElementById('selectBiologicoAnalitico').value;
+            const criterio = document.getElementById('selectCriterioEquidad').value;
+            const bio = catalogoSubregional[codBio];
+
+            let pesoTasa = 0.60, pesoDensidad = 0.40;
+            if (criterio === 'TASA_OBJETIVO') { pesoTasa = 0.80; pesoDensidad = 0.20; }
+            if (criterio === 'ALTA_DENSIDAD') { pesoTasa = 0.35; pesoDensidad = 0.65; }
+
+            const preliminares = centrosTerritoriales.map(c => {
+                const densidad = Math.round(c.poblacionTotal / c.superficieKm2);
+                const tasaObjetivo = +(c.tasaBasePct * bio.factorTasa).toFixed(1);
+                const pobObjetivo = Math.round(c.poblacionTotal * (tasaObjetivo / 100));
+                const brechaBruta = Math.round(pobObjetivo * (1 - c.coberturaActualPct / 100));
+                const requerimientoNeto = Math.max(brechaBruta - c.stockCentro, 40);
+                const cupoFrio = Math.max(c.capacidadFrio - c.stockCentro, 0);
+                const demandaFactible = Math.min(requerimientoNeto, cupoFrio);
+
+                return {
+                    ...c,
+                    densidad,
+                    tasaObjetivo,
+                    pobObjetivo,
+                    demandaFactible,
+                    cupoFrio
+                };
+            });
+
+            const maxDensidad = Math.max(...preliminares.map(p => p.densidad));
+            const maxTasa = Math.max(...preliminares.map(p => p.tasaObjetivo));
+
+            preliminares.forEach(p => {
+                const normDens = p.densidad / maxDensidad;
+                const normTasa = p.tasaObjetivo / maxTasa;
+                // Equidad rural mínima garantizada + índice compuesto
+                p.indicePrioridad = Math.round((normTasa * pesoTasa + Math.max(normDens, 0.25) * pesoDensidad) * 100);
+                p.pesoPonderado = p.demandaFactible * (p.indicePrioridad / 100);
+            });
+
+            const demandaTotal = preliminares.reduce((acc, p) => acc + p.demandaFactible, 0);
+            const sumaPesos = preliminares.reduce((acc, p) => acc + p.pesoPonderado, 0);
+
+            preliminares.forEach(p => {
+                if (bio.stock >= demandaTotal) {
+                    p.cuotaSugerida = p.demandaFactible;
+                } else {
+                    // Prorrateo equitativo proporcional al peso demográfico cuando el stock subregional es limitado
+                    p.cuotaSugerida = Math.max(15, Math.floor((p.pesoPonderado / sumaPesos) * bio.stock));
+                }
+            });
+
+            // Ajuste fino para no exceder stock subregional por redondeo
+            let totalSugerido = preliminares.reduce((acc, p) => acc + p.cuotaSugerida, 0);
+            while (totalSugerido > bio.stock) {
+                preliminares[0].cuotaSugerida -= 1;
+                totalSugerido -= 1;
+            }
+
+            ultimoCalculo = preliminares;
+            renderizarMatriz(bio, demandaTotal, totalSugerido);
+        }
+
+        function renderizarMatriz(bio, demandaTotal, totalSugerido) {
+            document.getElementById('kpiStockSub').textContent = bio.stock.toLocaleString('es-VE');
+            document.getElementById('kpiLoteSub').textContent = `Lote: ${bio.lote}`;
+            document.getElementById('kpiDemandaTerritorial').textContent = demandaTotal.toLocaleString('es-VE');
+            document.getElementById('kpiTotalSugerido').textContent = totalSugerido.toLocaleString('es-VE');
+
+            const alertaDiv = document.getElementById('alertaDeficitMacro');
+            const estadoKpi = document.getElementById('kpiFactibilidadEstado');
+            const subKpi = document.getElementById('kpiFactibilidadSub');
+            const cardDictamen = document.getElementById('cardDictamenGlobal');
+
+            if (bio.stock < demandaTotal) {
+                const deficit = demandaTotal - bio.stock;
+                alertaDiv.style.display = 'flex';
+                document.getElementById('textoDeficitMacro').innerHTML =
+                    `La demanda territorial verificada para <strong>${bio.nombre}</strong> es de <strong>${demandaTotal.toLocaleString('es-VE')} dosis</strong>, superando las existencias físicas de la Subregión (<strong>${bio.stock.toLocaleString('es-VE')} dosis</strong>). El sistema prorrateó equitativamente el stock actual y sugiere solicitar <strong>${deficit.toLocaleString('es-VE')} dosis</strong> adicionales al MPPS.`;
+                estadoKpi.textContent = 'PRORRATEO EQUITATIVO';
+                estadoKpi.style.color = '#be123c';
+                subKpi.textContent = `Déficit Macro: ${deficit.toLocaleString('es-VE')} dosis`;
+                cardDictamen.style.borderLeftColor = '#be123c';
+            } else {
+                alertaDiv.style.display = 'none';
+                estadoKpi.textContent = '100% CUBIERTO';
+                estadoKpi.style.color = '#10b981';
+                subKpi.textContent = `Remanente regional: ${(bio.stock - totalSugerido).toLocaleString('es-VE')} dosis`;
+                cardDictamen.style.borderLeftColor = '#10b981';
+            }
+
+            const tbody = document.getElementById('tablaMatrizTerritorial');
+            const selCentro = document.getElementById('despCentro');
+            const prevSel = selCentro.value;
+            tbody.innerHTML = '';
+            selCentro.innerHTML = '';
+
+            // Ordenar visualmente de mayor a menor prioridad territorial
+            const ordenados = [...ultimoCalculo].sort((a, b) => b.indicePrioridad - a.indicePrioridad);
+
+            ordenados.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                opt.textContent = `${item.nombre} (${item.parroquia})`;
+                selCentro.appendChild(opt);
+
+                const etiquetaDensidad = item.densidad >= 900 ? 'Urbana Alta' : (item.densidad >= 300 ? 'Intermedia' : 'Dispersa Rural');
+                const colorBarra = item.indicePrioridad >= 80 ? '#FF0066' : (item.indicePrioridad >= 65 ? '#5731E3' : '#10b981');
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${item.nombre}</strong></td>
+                    <td>${item.parroquia}<br><small style="color:#553D25;">Pob: ${item.poblacionTotal.toLocaleString('es-VE')} hab.</small></td>
+                    <td><strong>${item.densidad.toLocaleString('es-VE')} hab/km²</strong><br><small>${etiquetaDensidad}</small></td>
+                    <td><strong>${item.tasaObjetivo}%</strong><br><small>(${item.pobObjetivo.toLocaleString('es-VE')} hab. meta)</small></td>
+                    <td><strong>${item.demandaFactible.toLocaleString('es-VE')} dosis</strong><br><small>Cob. actual: ${item.coberturaActualPct}%</small></td>
+                    <td>Stock: ${item.stockCentro}<br><small>Cap. Frío: ${item.capacidadFrio}</small></td>
+                    <td style="min-width:130px;">
+                        <strong>${item.indicePrioridad}/100</strong>
+                        <div class="au-progress-track" style="margin-top:4px;">
+                            <div class="au-progress-fill" style="width:${item.indicePrioridad}%; background-color:${colorBarra};"></div>
+                        </div>
+                    </td>
+                    <td><span class="au-badge au-badge-macro" style="font-size:13px;">${item.cuotaSugerida.toLocaleString('es-VE')} dosis</span></td>
+                    <td>
+                        <button type="button" class="nav-link-btn" style="padding:6px 12px; font-size:11px; background-color:#10b981;" onclick="prepararDespacho('${item.id}')">
+                            <i class="fa-solid fa-truck"></i> Despachar
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (prevSel && ultimoCalculo.some(c => c.id === prevSel)) {
+                selCentro.value = prevSel;
+            }
+            document.getElementById('despLote').value = bio.lote;
+            document.getElementById('despTemperatura').value = bio.tempDefault;
+            sincronizarFormularioCentro();
+        }
+
+        function sincronizarFormularioCentro() {
+            const id = document.getElementById('despCentro').value;
+            const centro = ultimoCalculo.find(c => c.id === id);
+            if (!centro) return;
+            document.getElementById('despSugeridaInfo').value =
+                `${centro.cuotaSugerida} dosis (Prioridad: ${centro.indicePrioridad}/100 | Densidad: ${centro.densidad} hab/km²)`;
+            document.getElementById('despCantidad').value = centro.cuotaSugerida;
+        }
+
+        function prepararDespacho(idCentro) {
+            document.getElementById('despCentro').value = idCentro;
+            sincronizarFormularioCentro();
+            document.getElementById('formDespachoIndividual').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function registrarOrdenEnTabla(nombreCentro, lote, cantidad, temp) {
+            const tbody = document.getElementById('tablaOrdenesEmitidas');
+            const codigoOrden = `DIST-2026-00${contadorOrden++}`;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${codigoOrden}</strong></td>
+                <td>${nombreCentro}</td>
+                <td>${lote} (${cantidad.toLocaleString('es-VE')})</td>
+                <td>${temp > 0 ? '+' : ''}${temp}°C</td>
+                <td><span class="au-badge au-badge-info">EN_TRANSITO</span></td>
+            `;
+            tbody.prepend(tr);
+            return codigoOrden;
+        }
+
+        function mostrarToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'au-toast';
+            toast.innerHTML = `<i class="fa-solid fa-truck-medical" style="color:#FF0066; font-size:20px;"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4300);
+        }
+
+        document.getElementById('formDespachoIndividual').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const codBio = document.getElementById('selectBiologicoAnalitico').value;
+            const bio = catalogoSubregional[codBio];
+            const idCentro = document.getElementById('despCentro').value;
+            const centro = ultimoCalculo.find(c => c.id === idCentro);
+            const cantidad = parseInt(document.getElementById('despCantidad').value, 10);
+            const temp = parseFloat(document.getElementById('despTemperatura').value);
+
+            if (cantidad > bio.stock) {
+                mostrarToast(`Stock insuficiente en la Subregión (${bio.stock} dosis disponibles). Emita solicitud formal al MPPS.`);
+                return;
+            }
+
+            bio.stock -= cantidad;
+            const refCentroBase = centrosTerritoriales.find(c => c.id === idCentro);
+            if (refCentroBase) refCentroBase.stockCentro += cantidad;
+
+            const orden = registrarOrdenEnTabla(centro.nombre, bio.lote, cantidad, temp);
+            recalcularDistribucion();
+            mostrarToast(`Orden ${codigoTexto(orden)} despachada a ${centro.nombre} (${cantidad} dosis).`);
+        });
+
+        function codigoTexto(c) { return c; }
+
+        function despacharPlanOptimoCompleto() {
+            const codBio = document.getElementById('selectBiologicoAnalitico').value;
+            const bio = catalogoSubregional[codBio];
+            const totalDespachar = ultimoCalculo.reduce((a, b) => a + b.cuotaSugerida, 0);
+
+            if (totalDespachar <= 0 || bio.stock <= 0) {
+                mostrarToast('No hay existencias disponibles para despachar este lote. Solicite reabastecimiento al MPPS.');
+                return;
+            }
+
+            ultimoCalculo.forEach(item => {
+                if (item.cuotaSugerida > 0 && bio.stock >= item.cuotaSugerida) {
+                    bio.stock -= item.cuotaSugerida;
+                    const ref = centrosTerritoriales.find(c => c.id === item.id);
+                    if (ref) ref.stockCentro += item.cuotaSugerida;
+                    registrarOrdenEnTabla(item.nombre, bio.lote, item.cuotaSugerida, bio.tempDefault);
+                }
+            });
+
+            recalcularDistribucion();
+            mostrarToast(`Despacho equitativo asistido ejecutado para los 4 Centros de Salud (${totalDespachar.toLocaleString('es-VE')} dosis).`);
+        }
+
+        recalcularDistribucion();
+    </script>
+</body>
+</html>

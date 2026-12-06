@@ -1,0 +1,25 @@
+{
+  "name": "au-corporation",
+  "version": "1.0.0",
+  "description": "Sistema Nacional de Inmunización, Certificación de Salud, Inventario Biológico y Logística Asistida por Demanda",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/auenterpris3/AUrepository.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/auenterpris3/AUrepository/issues"
+  },
+  "homepage": "https://github.com/auenterpris3/AUrepository#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+  }
+}

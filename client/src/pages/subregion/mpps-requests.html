@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AU Corporation - Solicitud Centralizada al MPPS (Subregión)</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="audit-view.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Sub-región Sanitaria</span></h1>
+        
+        <nav class="header-nav">
+            <a href="audit-view.html" class="nav-link-btn"><i class="fa-solid fa-hospital-user"></i> Personal y Centros</a>
+            <a href="mpps-requests.html" class="nav-link-btn active"><i class="fa-solid fa-file-signature"></i> Solicitud MPPS</a>
+            <a href="inventory.html" class="nav-link-btn"><i class="fa-solid fa-boxes-stacked"></i> Inventario Subregional</a>
+            <a href="distribution-analytics.html" class="nav-link-btn"><i class="fa-solid fa-chart-pie"></i> Distribución por Demanda</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
+    </header>
+
+    <div class="cajota-master" style="min-height: auto; max-height: none; gap: 25px;">
+        <!-- Sub-navegación rápida de las 3 Reglas de Negocio Subregionales -->
+        <div class="subnav-inventario">
+            <div class="subnav-tabs">
+                <a href="mpps-requests.html" class="subnav-pill active">
+                    <i class="fa-solid fa-file-contract"></i> 1. Solicitud Escrita al MPPS (Macro)
+                </a>
+                <a href="inventory.html" class="subnav-pill">
+                    <i class="fa-solid fa-snowflake"></i> 2. Control y Auditoría de Existencias
+                </a>
+                <a href="distribution-analytics.html" class="subnav-pill">
+                    <i class="fa-solid fa-truck-medical"></i> 3. Logística Asistida por Demanda (Micro)
+                </a>
+            </div>
+            <span class="au-badge au-badge-brown"><i class="fa-solid fa-building-shield"></i> SUB-GUÁRICO-01</span>
+        </div>
+
+        <h2 class="panel" style="margin: 0;">Mecanismo de Solicitud Centralizada de Biológicos ante el MPPS</h2>
+
+        <!-- Banner diferenciador de Regla de Negocio 1 -->
+        <div class="mecanismo-banner">
+            <div>
+                <strong style="font-size: 16px; color: #FF0066;"><i class="fa-solid fa-scale-balanced"></i> Procedimiento Macro Centralizado (Distinto al Despacho Micro):</strong>
+                <p style="margin: 6px 0 0 0; font-size: 14px; line-height: 1.45;">
+                    Toda requisición de la Subregión hacia el <strong>Ministerio del Poder Popular para la Salud (MPPS / Ente Maestro)</strong> exige la emisión y radicación de una <strong>Solicitud Escrita Formal (Oficio numerado y firmado)</strong> especificando los volúmenes requeridos por biológico. Una vez aprobada por el MPPS, los lotes se incorporan en <a href="inventory.html" style="color: #5731E3; font-weight: bold;">Inventario Subregional</a>.
+                </p>
+            </div>
+            <a href="../master/mpps-approvals.html" class="nav-link-btn btn-secondary" title="Simular vista del Ente Maestro MPPS">
+                <i class="fa-solid fa-crown"></i> Ver Bandeja MPPS (Master)
+            </a>
+        </div>
+
+        <!-- KPIs de Solicitudes Macro -->
+        <div class="tag-container" style="padding: 0;">
+            <div class="tag">
+                <p style="margin: 0 0 5px 0;">Oficios Emitidos (2026)</p>
+                <span id="kpiTotalOficios" style="font-size: 28px; color: #FF0066; font-weight: bold;">4</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Solicitudes escritas formales</p>
+            </div>
+            <div class="tag2" style="border-left-color: #5731E3;">
+                <p style="margin: 0 0 5px 0;">En Revisión MPPS</p>
+                <span id="kpiEnRevision" style="font-size: 28px; color: #5731E3; font-weight: bold;">1</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Esperando dictamen central</p>
+            </div>
+            <div class="tag3" style="border-left-color: #10b981;">
+                <p style="margin: 0 0 5px 0;">Aprobadas por Recibir</p>
+                <span id="kpiAprobadas" style="font-size: 28px; color: #10b981; font-weight: bold;">2</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Habilitadas para ingreso físico</p>
+            </div>
+            <div class="tag4" style="border-left-color: #927043;">
+                <p style="margin: 0 0 5px 0;">Volumen Solicitado</p>
+                <span id="kpiVolumenTotal" style="font-size: 28px; color: #553D25; font-weight: bold;">14.800</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Dosis requeridas acumuladas</p>
+            </div>
+        </div>
+
+        <!-- Formulario de Redacción de Solicitud Escrita + Vista Previa del Oficio Formal -->
+        <div class="au-grid-2col">
+            <form id="formSolicitudMpps" class="au-card-white">
+                <h2 style="margin: 0 0 6px 0; font-size: 24px;">Redactar Solicitud Escrita Formal</h2>
+                <p style="margin: 0 0 10px 0; font-family: Helvetica, sans-serif; font-size: 13px; color: #666;">
+                    Complete los datos normativos del oficio dirigido a la Dirección General de Epidemiología del MPPS.
+                </p>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-hashtag"></i> N° de Oficio</span>
+                    <input type="text" id="numeroOficio" value="OF-MPPS-GU-2026-019" required oninput="actualizarVistaOficio()">
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-calendar-day"></i> Inicio Cobertura</span>
+                    <input type="date" id="periodoInicio" value="2026-12-05" required oninput="actualizarVistaOficio()">
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-calendar-check"></i> Fin Cobertura</span>
+                    <input type="date" id="periodoFin" value="2027-03-05" required oninput="actualizarVistaOficio()">
+                </div>
+
+                <!-- Renglones de volúmenes requeridos -->
+                <div class="au-card-sand" style="padding: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="font-family: Helvetica, sans-serif; font-size: 14px;">
+                            <i class="fa-solid fa-vials"></i> Especificación de Volúmenes Requeridos
+                        </strong>
+                    </div>
+
+                    <div class="au-pill-field">
+                        <span class="au-pill-label">Biológico (PAI)</span>
+                        <select id="selectVacunaMacro" onchange="actualizarStockReferencia()">
+                            <option value="PENTA|Pentavalente (DTP+HepB+Hib)|420|3600">Pentavalente (Stock actual: 420)</option>
+                            <option value="BCG|BCG (Tuberculosis)|180|2500">BCG - Tuberculosis (Stock actual: 180)</option>
+                            <option value="POLIO|Antipolio Oral/IPV|950|3200">Antipolio Oral/IPV (Stock actual: 950)</option>
+                            <option value="SRP|Trivalente Viral (SRP)|310|2800">Trivalente Viral SRP (Stock actual: 310)</option>
+                            <option value="FA|Antiamarílica (Fiebre Amarilla)|120|2200">Antiamarílica (Stock actual: 120)</option>
+                            <option value="TT|Toxoide Tetánico Diftérico|600|1900">Toxoide Tetánico (Stock actual: 600)</option>
+                        </select>
+                    </div>
+
+                    <div class="au-pill-field">
+                        <span class="au-pill-label">Volumen (Dosis)</span>
+                        <input type="number" id="inputVolumen" min="50" step="50" value="3200" placeholder="Ej. 3200">
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-family: Helvetica, sans-serif; font-size: 12px; padding: 0 6px;">
+                        <span id="infoBrechaMacro">Stock subregional: <strong>420</strong> | Demanda proyectada: <strong>3.600 dosis</strong></span>
+                        <button type="button" class="nav-link-btn" style="padding: 7px 14px; font-size: 12px; background-color: #FF0066;" onclick="agregarRenglonBiologico()">
+                            <i class="fa-solid fa-plus"></i> Añadir Biológico
+                        </button>
+                    </div>
+
+                    <ul id="listaRenglonesUI" style="margin: 6px 0 0 0; padding-left: 18px; font-family: Helvetica, sans-serif; font-size: 13px; line-height: 1.7;">
+                    </ul>
+                </div>
+
+                <div class="au-textarea-box">
+                    <label for="justificacionOficio"><i class="fa-solid fa-pen-nib"></i> Exposición de Motivos y Sustento Epidemiológico</label>
+                    <textarea id="justificacionOficio" required oninput="actualizarVistaOficio()">Por medio del presente oficio formal se solicita ante el Ente Maestro (MPPS) la asignación extraordinaria de biológicos para cubrir la brecha demográfica del trimestre en los 14 Centros de Salud adscritos a la Subregión Guárico Central, priorizando parroquias de alta densidad poblacional infantil.</textarea>
+                </div>
+
+                <!-- Carga de documento escrito firmado (inspirado en .mas-container de AU) -->
+                <div class="au-upload-pill">
+                    <div style="flex: 1; min-width: 200px;">
+                        <strong style="display: block; font-size: 14px; color: #ffffff;">
+                            <i class="fa-solid fa-file-pdf"></i> Soporte Escrito Firmado y Sellado (PDF/ Acta)
+                        </strong>
+                        <span id="archivoOficioLabel" style="font-size: 12px;">Adjunte el oficio escaneado con sello húmedo subregional.</span>
+                    </div>
+                    <input type="file" id="archivoOficio" accept=".pdf,.png,.jpg" class="registro-data-suelta" style="width: auto; font-size: 12px;" onchange="mostrarNombreArchivo(this)">
+                </div>
+
+                <div class="button-box" style="margin-top: 8px; justify-content: center;">
+                    <button type="submit" class="cargar" style="width: auto; padding: 0 28px;">
+                        <i class="fa-solid fa-paper-plane"></i> Radicar ante MPPS
+                    </button>
+                    <button type="button" class="limpiar" style="width: auto; padding: 0 22px;" onclick="imprimirOficio()">
+                        <i class="fa-solid fa-print"></i> Imprimir Oficio
+                    </button>
+                </div>
+            </form>
+
+            <!-- Vista previa en vivo del Oficio Escrito Formal -->
+            <div class="oficio-formal-sheet" id="hojaOficioPreview">
+                <div class="oficio-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <img src="../../../public/AU_Color_Icon.png" alt="AU" style="width: 45px; height: 45px;">
+                        <div>
+                            <strong style="font-size: 13px; display: block; color: #553D25;">REPÚBLICA BOLIVARIANA DE VENEZUELA - MPPS</strong>
+                            <span style="font-size: 12px; color: #927043;">Dirección Subregional de Salud Guárico Central (SUB-GUÁRICO-01)</span>
+                        </div>
+                    </div>
+                    <div class="oficio-sello">
+                        SOLICITUD ESCRITA<br>FORMAL MACRO
+                    </div>
+                </div>
+
+                <div style="font-size: 13px; line-height: 1.6;">
+                    <p style="text-align: right; margin: 0 0 10px 0;">
+                        <strong>Oficio N°:</strong> <span id="prevNumeroOficio">OF-MPPS-GU-2026-019</span><br>
+                        <strong>Fecha de Emisión:</strong> <span id="prevFecha">02/12/2026</span>
+                    </p>
+
+                    <p style="margin: 0 0 10px 0;">
+                        <strong>PARA:</strong> Despacho del Ente Maestro / Dirección Nacional de Inmunizaciones (MPPS)<br>
+                        <strong>DE:</strong> Coordinación de Epidemiología - Subregión Guárico Central (<code>epidem_miranda</code>)<br>
+                        <strong>ASUNTO:</strong> Solicitud Formal Centralizada de Volúmenes de Material Biológico (<span id="prevPeriodo">2026-12-05 al 2027-03-05</span>)
+                    </p>
+
+                    <p id="prevJustificacion" style="text-align: justify; background-color: #f7f1dc; padding: 12px; border-radius: 10px; border-left: 4px solid #927043;">
+                        Por medio del presente oficio formal se solicita ante el Ente Maestro (MPPS) la asignación extraordinaria de biológicos para cubrir la brecha demográfica del trimestre en los 14 Centros de Salud adscritos a la Subregión Guárico Central, priorizando parroquias de alta densidad poblacional infantil.
+                    </p>
+
+                    <p style="margin: 12px 0 6px 0; font-family: Helvetica, sans-serif; font-weight: bold; color: #553D25;">
+                        Cuadro Técnico de Volúmenes Requeridos:
+                    </p>
+                    <table style="width: 100%; font-size: 12px;">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Biológico</th>
+                                <th>Stock Subregión</th>
+                                <th>Demanda Proy.</th>
+                                <th>Volumen Requerido</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prevTablaRenglones">
+                        </tbody>
+                    </table>
+
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 24px; padding-top: 14px; border-top: 1px dashed #927043; font-family: Helvetica, sans-serif; font-size: 12px;">
+                        <div>
+                            <strong>Firma Autorizada Subregional:</strong><br>
+                            Dr. Carlos Bolívar - Epidemiólogo Jefe<br>
+                            <span id="prevAdjuntoEstado" style="color: #927043;"><i class="fa-solid fa-paperclip"></i> Pendiente adjuntar PDF escaneado</span>
+                        </div>
+                        <img src="../../../public/AU_Banner_2.png" alt="Marca institucional" style="width: 85px; opacity: 0.65;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Seguimiento de Solicitudes Escritas al MPPS -->
+        <div class="au-table-wrap">
+            <table>
+                <caption><strong>Bitácora de Solicitudes Escritas Formales Dirigidas al MPPS (Nivel Macro)</strong></caption>
+                <thead>
+                    <tr>
+                        <th>Código Interno</th>
+                        <th>N° de Oficio Escrito</th>
+                        <th>Fecha Emisión</th>
+                        <th>Biológicos y Volúmenes Solicitados</th>
+                        <th>Soporte Escrito</th>
+                        <th>Estatus MPPS</th>
+                        <th>Acción Subregional</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaSolicitudesMacro">
+                    <tr>
+                        <td><strong>SOL-MPPS-2026-0016</strong></td>
+                        <td>OF-MPPS-GU-2026-016</td>
+                        <td>2026-11-10</td>
+                        <td>BCG (2.500 dosis), Antipolio (3.000 dosis)</td>
+                        <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> oficio_016_firmado.pdf</span></td>
+                        <td><span class="au-badge au-badge-ok">APROBADA_TOTAL</span></td>
+                        <td>
+                            <a href="inventory.html?oficio=OF-MPPS-GU-2026-016" class="nav-link-btn" style="padding: 6px 12px; font-size: 12px; background-color: #10b981;">
+                                <i class="fa-solid fa-box-open"></i> Ingresar Lote Recibido
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>SOL-MPPS-2026-0017</strong></td>
+                        <td>OF-MPPS-GU-2026-017</td>
+                        <td>2026-11-21</td>
+                        <td>Antiamarílica FA (2.800 dosis) — Aprobadas: 2.000</td>
+                        <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> oficio_017_fa.pdf</span></td>
+                        <td><span class="au-badge au-badge-warn">APROBADA_PARCIAL</span></td>
+                        <td>
+                            <a href="inventory.html?oficio=OF-MPPS-GU-2026-017" class="nav-link-btn" style="padding: 6px 12px; font-size: 12px; background-color: #10b981;">
+                                <i class="fa-solid fa-box-open"></i> Ingresar Lote Recibido
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>SOL-MPPS-2026-0018</strong></td>
+                        <td>OF-MPPS-GU-2026-018</td>
+                        <td>2026-11-29</td>
+                        <td>Trivalente Viral SRP (3.300 dosis)</td>
+                        <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> oficio_018_srp.pdf</span></td>
+                        <td><span class="au-badge au-badge-info">EN_REVISION_MPPS</span></td>
+                        <td>
+                            <button type="button" class="nav-link-btn" style="padding: 6px 12px; font-size: 12px;" onclick="mostrarToast('Oficio OF-MPPS-GU-2026-018 en evaluación por la Dirección Nacional MPPS.')">
+                                <i class="fa-solid fa-eye"></i> Ver Dictamen
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>SOL-MPPS-2026-0014</strong></td>
+                        <td>OF-MPPS-GU-2026-014</td>
+                        <td>2026-10-18</td>
+                        <td>Toxoide Tetánico TT (3.200 dosis)</td>
+                        <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> oficio_014_tt.pdf</span></td>
+                        <td><span class="au-badge au-badge-ok">RECIBIDA EN ALMACÉN</span></td>
+                        <td>
+                            <a href="inventory.html" class="nav-link-btn btn-secondary" style="padding: 5px 12px; font-size: 12px;">
+                                <i class="fa-solid fa-clipboard-check"></i> Auditado en Kardex
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script>
+        let renglones = [
+            { codigo: 'PENTA', nombre: 'Pentavalente (DTP+HepB+Hib)', stock: 420, demanda: 3600, solicitado: 3200 },
+            { codigo: 'BCG', nombre: 'BCG (Tuberculosis)', stock: 180, demanda: 2500, solicitado: 2300 }
+        ];
+
+        function actualizarStockReferencia() {
+            const partes = document.getElementById('selectVacunaMacro').value.split('|');
+            const stock = parseInt(partes[2], 10);
+            const demanda = parseInt(partes[3], 10);
+            const sugerido = Math.max(demanda - stock, 100);
+            document.getElementById('inputVolumen').value = sugerido;
+            document.getElementById('infoBrechaMacro').innerHTML =
+                `Stock subregional: <strong>${stock.toLocaleString('es-VE')}</strong> | Demanda proyectada: <strong>${demanda.toLocaleString('es-VE')} dosis</strong>`;
+        }
+
+        function agregarRenglonBiologico() {
+            const partes = document.getElementById('selectVacunaMacro').value.split('|');
+            const volumen = parseInt(document.getElementById('inputVolumen').value, 10);
+            if (!volumen || volumen <= 0) {
+                mostrarToast('Indique un volumen válido de dosis requeridas.');
+                return;
+            }
+            const existente = renglones.find(r => r.codigo === partes[0]);
+            if (existente) {
+                existente.solicitado = volumen;
+            } else {
+                renglones.push({
+                    codigo: partes[0],
+                    nombre: partes[1],
+                    stock: parseInt(partes[2], 10),
+                    demanda: parseInt(partes[3], 10),
+                    solicitado: volumen
+                });
+            }
+            renderizarRenglones();
+        }
+
+        function eliminarRenglon(codigo) {
+            if (renglones.length <= 1) {
+                mostrarToast('El oficio escrito debe especificar al menos un biológico.');
+                return;
+            }
+            renglones = renglones.filter(r => r.codigo !== codigo);
+            renderizarRenglones();
+        }
+
+        function renderizarRenglones() {
+            const ul = document.getElementById('listaRenglonesUI');
+            const tbody = document.getElementById('prevTablaRenglones');
+            ul.innerHTML = '';
+            tbody.innerHTML = '';
+
+            renglones.forEach(r => {
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${r.codigo}</strong> - ${r.nombre}: <strong>${r.solicitado.toLocaleString('es-VE')} dosis</strong> 
+                    <button type="button" onclick="eliminarRenglon('${r.codigo}')" style="margin-left:8px; border:none; background:#FF0066; color:#fff; border-radius:20px; padding:2px 8px; cursor:pointer; font-size:11px;">Quitar</button>`;
+                ul.appendChild(li);
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${r.codigo}</strong></td>
+                    <td>${r.nombre}</td>
+                    <td>${r.stock.toLocaleString('es-VE')}</td>
+                    <td>${r.demanda.toLocaleString('es-VE')}</td>
+                    <td><strong>${r.solicitado.toLocaleString('es-VE')} dosis</strong></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function actualizarVistaOficio() {
+            document.getElementById('prevNumeroOficio').textContent = document.getElementById('numeroOficio').value || 'SIN-NUMERO';
+            const ini = document.getElementById('periodoInicio').value;
+            const fin = document.getElementById('periodoFin').value;
+            document.getElementById('prevPeriodo').textContent = `${ini} al ${fin}`;
+            document.getElementById('prevJustificacion').textContent = document.getElementById('justificacionOficio').value;
+        }
+
+        function mostrarNombreArchivo(input) {
+            const nombre = input.files && input.files[0] ? input.files[0].name : 'oficio_formal_firmado.pdf';
+            document.getElementById('archivoOficioLabel').innerHTML = `<strong style="color:#ffffff;">Archivo cargado:</strong> ${nombre}`;
+            document.getElementById('prevAdjuntoEstado').innerHTML = `<span style="color:#065f46; font-weight:bold;"><i class="fa-solid fa-circle-check"></i> Soporte adjunto: ${nombre}</span>`;
+        }
+
+        function imprimirOficio() {
+            window.print();
+        }
+
+        function mostrarToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'au-toast';
+            toast.innerHTML = `<i class="fa-solid fa-file-circle-check" style="color:#FF0066; font-size:20px;"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4200);
+        }
+
+        document.getElementById('formSolicitudMpps').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const oficio = document.getElementById('numeroOficio').value.trim();
+            const archivoInput = document.getElementById('archivoOficio');
+            const nombrePdf = (archivoInput.files && archivoInput.files[0]) ? archivoInput.files[0].name : `${oficio.toLowerCase()}.pdf`;
+            const resumenBiologicos = renglones.map(r => `${r.codigo} (${r.solicitado.toLocaleString('es-VE')} dosis)`).join(', ');
+            const totalNuevo = renglones.reduce((acc, r) => acc + r.solicitado, 0);
+
+            const tbody = document.getElementById('tablaSolicitudesMacro');
+            const nuevaFila = document.createElement('tr');
+            nuevaFila.innerHTML = `
+                <td><strong>SOL-MPPS-2026-0019</strong></td>
+                <td>${oficio}</td>
+                <td>2026-12-02</td>
+                <td>${resumenBiologicos}</td>
+                <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> ${nombrePdf}</span></td>
+                <td><span class="au-badge au-badge-macro">EMITIDA_MPPS</span></td>
+                <td>
+                    <a href="../master/mpps-approvals.html" class="nav-link-btn" style="padding: 6px 12px; font-size: 12px;">
+                        <i class="fa-solid fa-crown"></i> Evaluar en MPPS
+                    </a>
+                </td>
+            `;
+            tbody.prepend(nuevaFila);
+
+            document.getElementById('kpiTotalOficios').textContent = parseInt(document.getElementById('kpiTotalOficios').textContent, 10) + 1;
+            document.getElementById('kpiEnRevision').textContent = parseInt(document.getElementById('kpiEnRevision').textContent, 10) + 1;
+            const volActual = parseInt(document.getElementById('kpiVolumenTotal').textContent.replace(/\./g, ''), 10);
+            document.getElementById('kpiVolumenTotal').textContent = (volActual + totalNuevo).toLocaleString('es-VE');
+
+            mostrarToast(`Solicitud Escrita Formal ${oficio} radicada exitosamente ante el MPPS.`);
+        });
+
+        renderizarRenglones();
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AU Corporation - Aprobación Central MPPS de Oficios Subregionales</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="national-dashboard.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="AU Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Ente Maestro (MPPS)</span></h1>
+        
+        <nav class="header-nav">
+            <a href="national-dashboard.html" class="nav-link-btn"><i class="fa-solid fa-chart-line"></i> Macro-Estadísticas</a>
+            <a href="mpps-approvals.html" class="nav-link-btn active"><i class="fa-solid fa-file-signature"></i> Solicitudes MPPS</a>
+            <a href="../subregion/audit-view.html" class="nav-link-btn"><i class="fa-solid fa-hospital-user"></i> Subregiones</a>
+            <a href="settings.html" class="nav-link-btn"><i class="fa-solid fa-gears"></i> Configuración</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
+    </header>
+
+    <div class="cajota-master" style="min-height: auto; max-height: none; gap: 25px;">
+        <h2 class="panel" style="margin: 0;">Despacho Central MPPS: Evaluación de Solicitudes Escritas Subregionales</h2>
+
+        <div class="mecanismo-banner">
+            <div>
+                <strong style="font-size: 16px; color: #5731E3;"><i class="fa-solid fa-landmark"></i> Control Rector del Ministerio del Poder Popular para la Salud (Ente Maestro):</strong>
+                <p style="margin: 6px 0 0 0; font-size: 14px;">
+                    En cumplimiento de la Regla 1 (Solicitud Centralizada), el MPPS audita únicamente solicitudes respaldadas por un <strong>Oficio Escrito Formal</strong> de cada Subregión. La aprobación autoriza el despacho desde el Almacén Central Nacional para su registro físico en el inventario subregional.
+                </p>
+            </div>
+            <a href="../subregion/mpps-requests.html" class="nav-link-btn" style="background-color: #FF0066;">
+                <i class="fa-solid fa-file-pen"></i> Ir a Emisión Subregional
+            </a>
+        </div>
+
+        <div class="tag-container" style="padding: 0;">
+            <div class="tag">
+                <p style="margin: 0 0 5px 0;">Oficios Pendientes</p>
+                <span id="masterPendientes" style="font-size: 28px; color: #FF0066; font-weight: bold;">3</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Por dictamen del Ente Maestro</p>
+            </div>
+            <div class="tag2">
+                <p style="margin: 0 0 5px 0;">Reserva Nacional PAI</p>
+                <span style="font-size: 28px; color: #5731E3; font-weight: bold;">485.200</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Dosis en Cámara Central Caracas</p>
+            </div>
+            <div class="tag3">
+                <p style="margin: 0 0 5px 0;">Subregiones Activas</p>
+                <span style="font-size: 28px; color: #7030A0; font-weight: bold;">24 / 24</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Conectadas al canal formal</p>
+            </div>
+            <div class="tag4">
+                <p style="margin: 0 0 5px 0;">Lotes Despachados Mes</p>
+                <span id="masterDespachados" style="font-size: 28px; color: #10b981; font-weight: bold;">18</span>
+                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">Con trazabilidad de frío</p>
+            </div>
+        </div>
+
+        <div class="au-table-wrap">
+            <table>
+                <caption><strong>Bandeja Nacional de Solicitudes Escritas Formales Recibidas por el MPPS</strong></caption>
+                <thead>
+                    <tr>
+                        <th>Oficio Formal</th>
+                        <th>Subregión Solicitante</th>
+                        <th>Fecha</th>
+                        <th>Biológicos y Volúmenes Requeridos</th>
+                        <th>Documento Escrito</th>
+                        <th>Estatus</th>
+                        <th>Dictamen Ente Maestro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="rowOficio1" onclick="inspeccionarOficio('OF-MPPS-GU-2026-019', 'Subregión Guárico Central (SUB-GUÁRICO-01)', 'Pentavalente (3.200 dosis), BCG (2.300 dosis)', 'Brecha demográfica trimestral en 14 Centros de Salud con alta densidad infantil.', 'oficio_019_guarico.pdf', 5500)" style="cursor: pointer;">
+                        <td><strong>OF-MPPS-GU-2026-019</strong></td>
+                        <td>Guárico Central (SUB-GUÁRICO-01)</td>
+                        <td>2026-12-02</td>
+                        <td>Pentavalente (3.200), BCG (2.300)</td>
+                        <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> oficio_019_guarico.pdf</span></td>
+                        <td id="statusOficio1"><span class="au-badge au-badge-info">EN_REVISION_MPPS</span></td>
+                        <td>
+                            <button class="nav-link-btn" style="padding: 5px 12px; font-size: 12px; background-color: #10b981;" onclick="event.stopPropagation(); dictaminarOficio('statusOficio1', 'OF-MPPS-GU-2026-019', 'APROBADA_TOTAL')">
+                                <i class="fa-solid fa-check"></i> Aprobar Lote
+                            </button>
+                        </td>
+                    </tr>
+                    <tr id="rowOficio2" onclick="inspeccionarOficio('OF-MPPS-MI-2026-044', 'Subregión Miranda Altos Mirandinos (SUB-MIRANDA-02)', 'Trivalente Viral SRP (4.500 dosis), Antipolio (4.000 dosis)', 'Jornada intensiva escolar en parroquias Los Teques y Carrizal.', 'oficio_044_miranda.pdf', 8500)" style="cursor: pointer;">
+                        <td><strong>OF-MPPS-MI-2026-044</strong></td>
+                        <td>Miranda (SUB-MIRANDA-02)</td>
+                        <td>2026-11-30</td>
+                        <td>SRP (4.500), Antipolio (4.000)</td>
+                        <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> oficio_044_miranda.pdf</span></td>
+                        <td id="statusOficio2"><span class="au-badge au-badge-info">EN_REVISION_MPPS</span></td>
+                        <td>
+                            <button class="nav-link-btn" style="padding: 5px 12px; font-size: 12px; background-color: #10b981;" onclick="event.stopPropagation(); dictaminarOficio('statusOficio2', 'OF-MPPS-MI-2026-044', 'APROBADA_TOTAL')">
+                                <i class="fa-solid fa-check"></i> Aprobar Lote
+                            </button>
+                        </td>
+                    </tr>
+                    <tr id="rowOficio3" onclick="inspeccionarOficio('OF-MPPS-GU-2026-018', 'Subregión Guárico Central (SUB-GUÁRICO-01)', 'Trivalente Viral SRP (3.300 dosis)', 'Cobertura de cohorte infantil 1-5 años en municipios Roscio y Miranda.', 'oficio_018_srp.pdf', 3300)" style="cursor: pointer;">
+                        <td><strong>OF-MPPS-GU-2026-018</strong></td>
+                        <td>Guárico Central (SUB-GUÁRICO-01)</td>
+                        <td>2026-11-29</td>
+                        <td>Trivalente Viral SRP (3.300)</td>
+                        <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> oficio_018_srp.pdf</span></td>
+                        <td id="statusOficio3"><span class="au-badge au-badge-info">EN_REVISION_MPPS</span></td>
+                        <td>
+                            <button class="nav-link-btn" style="padding: 5px 12px; font-size: 12px; background-color: #10b981;" onclick="event.stopPropagation(); dictaminarOficio('statusOficio3', 'OF-MPPS-GU-2026-018', 'APROBADA_TOTAL')">
+                                <i class="fa-solid fa-check"></i> Aprobar Lote
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>OF-MPPS-GU-2026-016</strong></td>
+                        <td>Guárico Central (SUB-GUÁRICO-01)</td>
+                        <td>2026-11-10</td>
+                        <td>BCG (2.500), Antipolio (3.000)</td>
+                        <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> oficio_016_firmado.pdf</span></td>
+                        <td><span class="au-badge au-badge-ok">APROBADA_TOTAL</span></td>
+                        <td>
+                            <a href="../subregion/inventory.html?oficio=OF-MPPS-GU-2026-016" class="nav-link-btn btn-secondary" style="padding: 5px 12px; font-size: 12px;">
+                                <i class="fa-solid fa-truck-ramp-box"></i> Ver Recepción Subregión
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Ficha de Inspección y Dictamen MPPS -->
+        <div class="modal-box" id="panelInspeccionMpps" style="background-color: #ffffff;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px;">
+                <div>
+                    <h3 style="margin: 0 0 6px 0; color: #553D25; font-family: 'Century Gothic', sans-serif;">
+                        <i class="fa-solid fa-magnifying-glass-chart" style="color: #FF0066;"></i> Auditoría Documental del Oficio Seleccionado: <span id="inspCodigo">OF-MPPS-GU-2026-019</span>
+                    </h3>
+                    <p style="margin: 0; font-size: 14px; font-family: Helvetica, sans-serif;">
+                        <strong>Jurisdicción:</strong> <span id="inspSubregion">Subregión Guárico Central (SUB-GUÁRICO-01)</span> |
+                        <strong>Soporte:</strong> <span id="inspPdf" style="color: #5731E3;">oficio_019_guarico.pdf</span>
+                    </p>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="boton-agg" style="padding: 12px 20px;" onclick="dictaminarOficio('statusOficio1', document.getElementById('inspCodigo').textContent, 'APROBADA_TOTAL')">
+                        <i class="fa-solid fa-stamp"></i> Aprobar Total y Asignar Lote
+                    </button>
+                    <button type="button" class="boton-ges" style="padding: 12px 20px; border: 2px solid #FF0066;" onclick="dictaminarOficio('statusOficio1', document.getElementById('inspCodigo').textContent, 'APROBADA_PARCIAL')">
+                        <i class="fa-solid fa-scale-unbalanced"></i> Aprobación Parcial
+                    </button>
+                </div>
+            </div>
+            <p id="inspMotivo" style="margin: 14px 0 0 0; font-size: 14px; background-color: #ede3bd; padding: 14px; border-radius: 15px; font-family: Helvetica, sans-serif;">
+                <strong>Volúmenes Requeridos:</strong> Pentavalente (3.200 dosis), BCG (2.300 dosis) — <strong>Sustento:</strong> Brecha demográfica trimestral en 14 Centros de Salud con alta densidad infantil.
+            </p>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script>
+        function inspeccionarOficio(codigo, subregion, biologicos, motivo, pdf) {
+            document.getElementById('inspCodigo').textContent = codigo;
+            document.getElementById('inspSubregion').textContent = subregion;
+            document.getElementById('inspPdf').textContent = pdf;
+            document.getElementById('inspMotivo').innerHTML = `<strong>Volúmenes Requeridos:</strong> ${biologicos} — <strong>Sustento:</strong> ${motivo}`;
+            const box = document.getElementById('panelInspeccionMpps');
+            box.style.border = '2px solid #FF0066';
+            setTimeout(() => { box.style.border = 'none'; }, 700);
+        }
+
+        function dictaminarOficio(cellId, codigoOficio, tipoAprobacion) {
+            const cell = document.getElementById(cellId);
+            if (cell) {
+                cell.innerHTML = tipoAprobacion === 'APROBADA_TOTAL'
+                    ? '<span class="au-badge au-badge-ok">APROBADA_TOTAL</span>'
+                    : '<span class="au-badge au-badge-warn">APROBADA_PARCIAL</span>';
+            }
+            const pend = document.getElementById('masterPendientes');
+            const val = parseInt(pend.textContent, 10);
+            if (val > 0) pend.textContent = val - 1;
+            const desp = document.getElementById('masterDespachados');
+            desp.textContent = parseInt(desp.textContent, 10) + 1;
+
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'au-toast';
+            toast.innerHTML = `<i class="fa-solid fa-stamp" style="color:#10b981; font-size:20px;"></i> <span>Dictamen ${tipoAprobacion} emitido para ${codigoOficio}. Lote habilitado para recepción en Subregión.</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4200);
+        }
+    </script>
+</body>
+</html>

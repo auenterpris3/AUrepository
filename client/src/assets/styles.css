@@ -987,3 +987,324 @@ p.indicador{
     display: block;
     text-align: center;
 }
+
+/* ==========================================================================
+   MÓDULO DE INVENTARIO, SOLICITUD FORMAL MPPS Y DISTRIBUCIÓN ASISTIDA
+   (Parámetros visuales AU Corporation: #ede3bd, #D9C597, #927043, #553D25, #FF0066, #5731E3, #7030A0)
+   ========================================================================== */
+
+/* Sub-navegación interna del módulo de inventario subregional */
+.subnav-inventario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background-color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 50px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(81, 61, 37, 0.12);
+}
+
+.subnav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.subnav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: #ede3bd;
+    color: #553D25;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.subnav-pill:hover {
+    background-color: #927043;
+    color: #ffffff;
+}
+
+.subnav-pill.active {
+    background-color: #FF0066;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(255, 0, 102, 0.35);
+}
+
+/* Layout de 2 columnas estilo AU (Formulario blanco + Panel arena/marrón) */
+.au-grid-2col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 25px;
+    align-items: start;
+    width: 100%;
+}
+
+.au-card-white {
+    background-color: #ffffff;
+    padding: 28px;
+    border-radius: 25px;
+    box-shadow: 0 8px 18px rgba(81, 61, 37, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: border-box;
+}
+
+.au-card-brown {
+    background-color: #927043;
+    color: #ffffff;
+    padding: 28px;
+    border-radius: 25px;
+    box-shadow: 0 8px 18px rgba(81, 61, 37, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+}
+
+.au-card-sand {
+    background-color: #ede3bd;
+    color: #553D25;
+    padding: 22px;
+    border-radius: 22px;
+    border: 2px solid rgba(85, 61, 37, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+/* Variante compacta de los inputs tipo cápsula de AU (.label-form) */
+.au-pill-field {
+    display: flex;
+    align-items: center;
+    background-color: #4b3119;
+    border-radius: 50px;
+    padding-left: 18px;
+    gap: 12px;
+    color: #ffffff;
+    min-height: 50px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.au-pill-field .au-pill-label {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    min-width: 135px;
+    text-align: left;
+}
+
+.au-pill-field input,
+.au-pill-field select {
+    background-color: #e2e4e6;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 18px;
+    width: 100%;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: #2f1303;
+    font-weight: bold;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.au-pill-field input:focus,
+.au-pill-field select:focus {
+    background-color: #ffffff;
+    box-shadow: inset 0 0 0 2px #FF0066;
+}
+
+/* Área de texto estilo AU para justificaciones técnicas y oficios */
+.au-textarea-box {
+    background-color: #4b3119;
+    border-radius: 25px;
+    padding: 14px 18px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.au-textarea-box label {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.au-textarea-box textarea {
+    background-color: #e2e4e6;
+    border: none;
+    border-radius: 18px;
+    padding: 12px 15px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: #2f1303;
+    resize: vertical;
+    min-height: 78px;
+    outline: none;
+}
+
+.au-textarea-box textarea:focus {
+    background-color: #ffffff;
+    box-shadow: inset 0 0 0 2px #FF0066;
+}
+
+/* Contenedor de carga de Oficio Escrito (inspirado en .mas-container) */
+.au-upload-pill {
+    background-color: #927043;
+    border-radius: 30px;
+    padding: 16px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #ede3bd;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+/* Etiquetas de estado (Badges) coherentes con la paleta */
+.au-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.au-badge-ok {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.au-badge-warn {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.au-badge-danger {
+    background-color: #ffe4e6;
+    color: #be123c;
+}
+
+.au-badge-info {
+    background-color: #ede9fe;
+    color: #5731E3;
+}
+
+.au-badge-macro {
+    background-color: #FF0066;
+    color: #ffffff;
+}
+
+.au-badge-brown {
+    background-color: #553D25;
+    color: #ede3bd;
+}
+
+/* Barras de progreso demográfico / cobertura / prioridad */
+.au-progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.au-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Vista previa de Oficio Escrito Formal dirigido al MPPS */
+.oficio-formal-sheet {
+    background-color: #fffef9;
+    border: 2px solid #927043;
+    border-radius: 20px;
+    padding: 26px 30px;
+    color: #2f1303;
+    font-family: Georgia, "Times New Roman", serif;
+    box-shadow: inset 0 0 0 4px #ede3bd, 0 8px 20px rgba(81, 61, 37, 0.18);
+    position: relative;
+}
+
+.oficio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #553D25;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+.oficio-sello {
+    border: 2px dashed #FF0066;
+    color: #FF0066;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    transform: rotate(-3deg);
+}
+
+/* Contenedor responsive de tablas */
+.au-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 15px;
+}
+
+.au-table-wrap table {
+    width: 100%;
+}
+
+/* Filtros rápidos tipo píldora sobre tablas */
+.au-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.75);
+    padding: 12px 18px;
+    border-radius: 40px;
+}
+
+/* Comparador visual de mecanismos (Regla 1 vs Regla 3) */
+.mecanismo-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border-left: 10px solid #FF0066;
+    border-radius: 20px;
+    padding: 16px 22px;
+    font-family: Helvetica, Arial, sans-serif;
+    color: #553D25;
+}

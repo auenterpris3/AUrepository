@@ -16,14 +16,29 @@
         
         <nav class="header-nav">
             <a href="audit-view.html" class="nav-link-btn active"><i class="fa-solid fa-hospital-user"></i> Personal y Centros</a>
-            <a href="create_health-center.html" class="nav-link-btn"><i class="fa-solid fa-circle-plus"></i> Registrar Personal</a>
-            <a href="../health-center/health-center_home.html" class="nav-link-btn"><i class="fa-solid fa-hospital"></i> Ver Centro Salud</a>
-            <a href="../master/national-dashboard.html" class="nav-link-btn"><i class="fa-solid fa-crown"></i> Panel Master</a>
+            <a href="mpps-requests.html" class="nav-link-btn"><i class="fa-solid fa-file-signature"></i> Solicitud MPPS</a>
+            <a href="inventory.html" class="nav-link-btn"><i class="fa-solid fa-boxes-stacked"></i> Inventario Subregional</a>
+            <a href="distribution-analytics.html" class="nav-link-btn"><i class="fa-solid fa-chart-pie"></i> Distribución por Demanda</a>
             <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
         </nav>
     </header>
 
     <div class="cajota-master" style="min-height: auto; max-height: none;">
+        <div class="subnav-inventario">
+            <div class="subnav-tabs">
+                <a href="mpps-requests.html" class="subnav-pill">
+                    <i class="fa-solid fa-file-contract"></i> 1. Solicitud Escrita al MPPS (Macro)
+                </a>
+                <a href="inventory.html" class="subnav-pill">
+                    <i class="fa-solid fa-snowflake"></i> 2. Control y Auditoría de Existencias
+                </a>
+                <a href="distribution-analytics.html" class="subnav-pill">
+                    <i class="fa-solid fa-truck-medical"></i> 3. Logística Asistida por Demanda (Micro)
+                </a>
+            </div>
+            <span class="au-badge au-badge-brown"><i class="fa-solid fa-building-shield"></i> SUB-GUÁRICO-01</span>
+        </div>
+
         <h2 class="panel">Gestión de Usuarios y Operadores de Centros de Salud</h2>
         
         <div class="jurisdiccion">
@@ -31,12 +46,18 @@
             <label style="color: #FF0066; font-weight: bold;">(Código Autorización: SUB-GUÁRICO-01)</label>
         </div>
         
-        <div style="display: flex; gap: 15px;">
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
             <button class="boton-agg" onclick="window.location.href='create_health-center.html'">
                 <i class="fa-solid fa-plus"></i> Agregar Nuevo Personal de Salud
             </button>
-            <button class="boton-ges" onclick="window.location.href='../health-center/health-center.html'">
-                <i class="fa-solid fa-syringe"></i> Ver Dosis en Centro de Salud
+            <button class="boton-ges" onclick="window.location.href='inventory.html'">
+                <i class="fa-solid fa-boxes-stacked"></i> Gestionar Inventario de Lotes
+            </button>
+            <button class="boton-ges" onclick="window.location.href='mpps-requests.html'">
+                <i class="fa-solid fa-file-signature"></i> Emitir Oficio Escrito al MPPS
+            </button>
+            <button class="boton-ges" onclick="window.location.href='distribution-analytics.html'">
+                <i class="fa-solid fa-truck-medical"></i> Distribución por Demanda
             </button>
         </div>
 

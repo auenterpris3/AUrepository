@@ -16,6 +16,7 @@
         
         <nav class="header-nav">
             <a href="national-dashboard.html" class="nav-link-btn active"><i class="fa-solid fa-chart-line"></i> Macro-Estadísticas</a>
+            <a href="mpps-approvals.html" class="nav-link-btn"><i class="fa-solid fa-file-signature"></i> Solicitudes MPPS</a>
             <a href="../subregion/audit-view.html" class="nav-link-btn"><i class="fa-solid fa-hospital-user"></i> Subregiones</a>
             <a href="../health-center/health-center_home.html" class="nav-link-btn"><i class="fa-solid fa-hospital"></i> Centros de Salud</a>
             <a href="settings.html" class="nav-link-btn"><i class="fa-solid fa-gears"></i> Configuración</a>
@@ -49,8 +50,11 @@
             </div>
         </div>
 
-        <div class="button-box">
-            <button class="boton-agg" onclick="window.location.href='../subregion/create_health-center.html'">
+        <div class="button-box" style="flex-wrap: wrap;">
+            <button class="boton-agg" onclick="window.location.href='mpps-approvals.html'">
+                <i class="fa-solid fa-file-signature"></i> Evaluar Oficios Escritos Subregionales (MPPS)
+            </button>
+            <button class="boton-ges" onclick="window.location.href='../subregion/create_health-center.html'">
                 <i class="fa-solid fa-circle-plus"></i> Agregar Nuevo Centro / Subregión
             </button>
             <button class="boton-ges" onclick="window.location.href='settings.html#catalogo'">

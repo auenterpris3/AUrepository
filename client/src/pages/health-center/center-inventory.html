@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>AU Corporation - Inventario y Peticiones del Centro de Salud</title>
+</head>
+<body>
+    <header>
+        <a href="health-center_home.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="../../../public/AU_Color_Icon.png" alt="AU Logo" class="logo-home">
+        </a>
+        <h1 class="h1-au"><span class="a">⋂</span><span class="u">⋃</span> Corporation <span style="font-size: 16px; color: #553D25; font-weight: normal; margin-left: 10px;">| Centro de Salud</span></h1>
+        
+        <nav class="header-nav">
+            <a href="health-center_home.html" class="nav-link-btn"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="health-center_2.html" class="nav-link-btn"><i class="fa-solid fa-user-plus"></i> Registrar Paciente</a>
+            <a href="health-center.html" class="nav-link-btn"><i class="fa-solid fa-syringe"></i> Consulta / Dosis</a>
+            <a href="center-inventory.html" class="nav-link-btn active"><i class="fa-solid fa-boxes-stacked"></i> Inventario Local</a>
+            <a href="health-center-gente.html" class="nav-link-btn"><i class="fa-solid fa-file-medical"></i> Certificados</a>
+            <a href="../auth/login.html" class="nav-link-btn btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+        </nav>
+    </header>
+
+    <div class="cajota-master" style="min-height: auto; max-height: none; gap: 25px;">
+        <h2 class="panel" style="margin: 0;">Control de Existencias Locales y Recepción de Despachos Subregionales</h2>
+
+        <div class="jurisdiccion" style="justify-content: space-between; width: 100%; box-sizing: border-box; flex-wrap: wrap;">
+            <span><i class="fa-solid fa-hospital" style="color: #FF0066;"></i> Establecimiento: <strong>CDI Che Guevara (Parroquia San Juan)</strong></span>
+            <span>Densidad Parroquial: <strong>1.050 hab/km²</strong> | Capacidad Cadena de Frío: <strong>550 dosis</strong></span>
+            <span style="color: #5731E3;">Adscrito a: <strong>SUB-GUÁRICO-01</strong></span>
+        </div>
+
+        <div class="au-grid-2col">
+            <!-- Formulario de Petición Digital Interna a la Subregión -->
+            <form id="formPeticionMicro" class="au-card-white">
+                <h2 style="margin: 0; font-size: 22px;"><i class="fa-solid fa-paper-plane" style="color: #FF0066;"></i> Solicitar Biológico a la Subregión</h2>
+                <p style="margin: 0 0 6px 0; font-family: Helvetica, sans-serif; font-size: 13px; color: #666;">
+                    Canal digital interno (Micro). Su requerimiento será evaluado automáticamente por el motor demográfico de la Subregión según la densidad poblacional y tasa objetivo de su parroquia.
+                </p>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-vial"></i> Biológico PAI</span>
+                    <select id="petVacuna" required>
+                        <option value="Pentavalente (DTP+HepB+Hib)">Pentavalente (Stock local: 60 dosis)</option>
+                        <option value="BCG Neonatal">BCG Neonatal (Stock local: 25 dosis)</option>
+                        <option value="Antipolio Oral/IPV">Antipolio Oral/IPV (Stock local: 110 dosis)</option>
+                        <option value="Trivalente Viral (SRP)">Trivalente Viral SRP (Stock local: 45 dosis)</option>
+                        <option value="Toxoide Tetánico">Toxoide Tetánico (Stock local: 190 dosis)</option>
+                    </select>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-cubes"></i> Dosis Requeridas</span>
+                    <input type="number" id="petCantidad" min="20" max="500" step="10" value="220" required>
+                </div>
+
+                <div class="au-pill-field">
+                    <span class="au-pill-label"><i class="fa-solid fa-gauge-high"></i> Prioridad</span>
+                    <select id="petPrioridad" required>
+                        <option value="NORMAL">NORMAL (Reposición Regular PAI)</option>
+                        <option value="ALTA">ALTA (Jornada Escolar / Comunitaria)</option>
+                        <option value="EMERGENCIA_EPIDEMIOLOGICA">EMERGENCIA EPIDEMIOLÓGICA</option>
+                    </select>
+                </div>
+
+                <div class="au-textarea-box">
+                    <label for="petMotivo"><i class="fa-solid fa-comment-medical"></i> Observación Operativa del Centro</label>
+                    <textarea id="petMotivo" required>Incremento de afluencia de lactantes menores de 1 año en el sector Centro-Sur de San Juan de los Morros.</textarea>
+                </div>
+
+                <div class="button-box" style="justify-content: center; margin-top: 6px;">
+                    <button type="submit" class="cargar" style="width: auto; padding: 0 24px;">
+                        <i class="fa-solid fa-share-from-square"></i> Enviar Petición Digital
+                    </button>
+                </div>
+            </form>
+
+            <!-- Recepción de Órdenes en Tránsito enviadas desde la Subregión -->
+            <div class="au-card-white">
+                <h2 style="margin: 0; font-size: 22px;"><i class="fa-solid fa-truck-ramp-box" style="color: #10b981;"></i> Despachos Subregionales por Recibir</h2>
+                <p style="margin: 0 0 6px 0; font-family: Helvetica, sans-serif; font-size: 13px; color: #666;">
+                    Verifique la temperatura del termo al arribar y confirme el ingreso al refrigerador del Centro de Salud.
+                </p>
+
+                <div class="au-table-wrap">
+                    <table style="font-size: 13px;">
+                        <thead>
+                            <tr>
+                                <th>Orden</th>
+                                <th>Lote / Vacuna</th>
+                                <th>Dosis</th>
+                                <th>Temp. Arribo</th>
+                                <th>Confirmar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaRecepcionCentro">
+                            <tr id="filaTransito1">
+                                <td><strong>DIST-2026-0042</strong></td>
+                                <td>LOT-POLIO-26-09 (Antipolio)</td>
+                                <td><strong>340</strong></td>
+                                <td>-15.2°C</td>
+                                <td>
+                                    <button type="button" class="nav-link-btn" style="padding:5px 10px; font-size:11px; background-color:#10b981;" onclick="confirmarRecepcionLocal('filaTransito1', 'LOT-POLIO-26-09', 'Antipolio Oral/IPV', 340, '2028-01-20')">
+                                        <i class="fa-solid fa-check"></i> Recibir
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="au-card-sand" style="margin-top: 8px; font-family: Helvetica, sans-serif; font-size: 13px;">
+                    <strong>Peticiones Digitales Recientes del Centro:</strong>
+                    <ul id="listaPeticionesCentro" style="margin: 6px 0 0 0; padding-left: 18px; line-height: 1.7;">
+                        <li><strong>PET-CS-2026-0088</strong> — Antipolio (340 dosis): <span class="au-badge au-badge-ok">APROBADA POR DEMANDA</span></li>
+                        <li><strong>PET-CS-2026-0089</strong> — BCG (150 dosis): <span class="au-badge au-badge-info">EN EVALUACIÓN DEMOGRAFÍA</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Existencias en Refrigerador del Centro de Salud -->
+        <div class="au-table-wrap">
+            <table>
+                <caption><strong>Existencias Físicas Disponibles en el Refrigerador del Centro de Salud (CDI Che Guevara)</strong></caption>
+                <thead>
+                    <tr>
+                        <th>Código de Lote</th>
+                        <th>Biológico</th>
+                        <th>Vencimiento</th>
+                        <th>Dosis Recibidas</th>
+                        <th>Dosis Disponibles</th>
+                        <th>Umbral Alerta</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaStockLocalCentro">
+                    <tr>
+                        <td><strong>LOT-TT-26-10</strong></td>
+                        <td>Toxoide Tetánico</td>
+                        <td>2028-05-10</td>
+                        <td>250</td>
+                        <td><strong>190</strong></td>
+                        <td>50</td>
+                        <td><span class="au-badge au-badge-ok">DISPONIBLE</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>LOT-POLIO-26-09</strong></td>
+                        <td>Antipolio Oral/IPV</td>
+                        <td>2028-01-20</td>
+                        <td>290</td>
+                        <td><strong>110</strong></td>
+                        <td>60</td>
+                        <td><span class="au-badge au-badge-ok">DISPONIBLE</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>LOT-PENTA-26-04</strong></td>
+                        <td>Pentavalente (DTP+HepB+Hib)</td>
+                        <td>2027-09-30</td>
+                        <td>180</td>
+                        <td><strong>60</strong></td>
+                        <td>60</td>
+                        <td><span class="au-badge au-badge-warn">UMBRAL MÍNIMO</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>LOT-BCG-26-08</strong></td>
+                        <td>BCG Neonatal</td>
+                        <td>2027-06-15</td>
+                        <td>100</td>
+                        <td><strong>25</strong></td>
+                        <td>40</td>
+                        <td><span class="au-badge au-badge-danger">REPOSICIÓN URGENTE</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script>
+        function mostrarToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'au-toast';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#10b981; font-size:20px;"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4200);
+        }
+
+        function confirmarRecepcionLocal(rowId, lote, vacuna, cantidad, vencimiento) {
+            const fila = document.getElementById(rowId);
+            if (fila) {
+                fila.cells[4].innerHTML = '<span class="au-badge au-badge-ok">RECIBIDA</span>';
+            }
+            const tbody = document.getElementById('tablaStockLocalCentro');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${lote}</strong></td>
+                <td>${vacuna} (Nuevo Ingreso)</td>
+                <td>${vencimiento}</td>
+                <td>${cantidad}</td>
+                <td><strong>${cantidad}</strong></td>
+                <td>60</td>
+                <td><span class="au-badge au-badge-ok">DISPONIBLE</span></td>
+            `;
+            tbody.prepend(tr);
+            mostrarToast(`Lote ${lote} (${cantidad} dosis) incorporado al refrigerador local del CDI Che Guevara.`);
+        }
+
+        document.getElementById('formPeticionMicro').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const vacuna = document.getElementById('petVacuna').value;
+            const cant = document.getElementById('petCantidad').value;
+            const ul = document.getElementById('listaPeticionesCentro');
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>PET-CS-2026-0090</strong> — ${vacuna} (${cant} dosis): <span class="au-badge au-badge-info">RADICADA EN MOTOR SUBREGIONAL</span>`;
+            ul.prepend(li);
+            mostrarToast(`Petición digital enviada a SUB-GUÁRICO-01 para evaluación de factibilidad demográfica.`);
+        });
+    </script>
+</body>
+</html>
