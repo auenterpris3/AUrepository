@@ -11,6 +11,8 @@ import { SubregionInventoryModel } from './models/SubregionInventoryModel.js';
 import { CenterRequestModel } from './models/CenterRequestModel.js';
 import { DistributionModel } from './models/DistributionModel.js';
 import { PatientRecordModel } from './models/PatientRecordModel.js';
+import { GeographyModel } from './models/GeographyModel.js';
+import { databaseHealthCheckHandler } from './middlewares/databaseConnectionMiddleware.js';
 
 // Controladores
 import { AuthController } from './controllers/AuthController.js';
@@ -29,6 +31,7 @@ const subregionInventoryModel = new SubregionInventoryModel(databasePool);
 const centerRequestModel = new CenterRequestModel(databasePool);
 const distributionModel = new DistributionModel(databasePool);
 const patientRecordModel = new PatientRecordModel(databasePool);
+const geographyModel = new GeographyModel(databasePool);
 
 export const controllers = {
   auth: new AuthController(userModel),
@@ -104,6 +107,21 @@ export const server = http.createServer(async (req, res) => {
       ip: clientIp,
       headers: req.headers
     });
+
+    // 0. Diagnóstico de Base de Datos y Catálogo Geográfico (Semillas)
+    if (method === 'GET' && pathname === '/api/health/db') {
+      await databaseHealthCheckHandler(buildReq({}), httpRes, databasePool);
+      return;
+    }
+    if (method === 'GET' && pathname === '/api/geografia/catalogo') {
+      const catalogo = await geographyModel.obtenerCatalogoCompleto();
+      httpRes.status(200).json({
+        ok: true,
+        mensaje: 'Catálogo geográfico territorial cargado desde au_corporation_db.',
+        datos: catalogo
+      });
+      return;
+    }
 
     // 1. Autenticación
     if (method === 'POST' && pathname === '/api/auth/login') {

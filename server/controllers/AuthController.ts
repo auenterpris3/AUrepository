@@ -7,7 +7,7 @@ import { CodigoRolAU, IHttpRequest, IHttpResponse } from '../types/http.js';
 export interface ILoginBody {
   username: string;
   password: string;
-  rolSeleccionado: 'centro_salud' | 'subregion' | 'master';
+  rolSeleccionado?: 'centro_salud' | 'subregion' | 'master' | undefined;
 }
 
 export interface IRecuperarClaveBody {
@@ -30,10 +30,10 @@ export class AuthController {
     try {
       const { username, password, rolSeleccionado } = req.body;
 
-      if (!username || !password || !rolSeleccionado) {
+      if (!username || !password) {
         res.status(400).json({
           ok: false,
-          mensaje: 'Debe proporcionar usuario, contraseña y el rol de acceso.'
+          mensaje: 'Debe proporcionar usuario y contraseña institucional.'
         });
         return;
       }
@@ -68,27 +68,29 @@ export class AuthController {
         'MEDICO_EXAMINADOR'
       ];
 
+      // El perfil MASTER se autentica directamente por credenciales sin requerir selector visible en la UI
       const accesoPermitido =
-        (rolSeleccionado === 'master' && rolReal === 'MASTER') ||
+        rolReal === 'MASTER' ||
         (rolSeleccionado === 'subregion' && rolReal === 'SUBREGION') ||
         (rolSeleccionado === 'centro_salud' && rolesCentro.includes(rolReal));
 
       if (!accesoPermitido) {
         res.status(403).json({
           ok: false,
-          mensaje: `El usuario '${usuario.username}' no posee privilegios para ingresar bajo el perfil '${rolSeleccionado}'.`
+          mensaje: `El usuario '${usuario.username}' no posee privilegios para ingresar bajo el perfil seleccionado.`
         });
         return;
       }
 
       await this.userModel.actualizarUltimoAcceso(usuario.id_usuario);
 
+      const etiquetaRol = rolReal === 'MASTER' ? 'acceso_restringido' : (rolSeleccionado ?? rolReal);
       const codigoEvento = `LOG-${Date.now().toString().slice(-6)}`;
       await this.userModel.registrarEventoAuditoria({
         codigoEvento,
         idUsuario: usuario.id_usuario,
         rolEnEvento: rolReal,
-        accionEjecutada: `Inicio de sesión exitoso (${rolSeleccionado})`,
+        accionEjecutada: `Inicio de sesión exitoso (${etiquetaRol})`,
         direccionIp: req.ip ?? '127.0.0.1'
       });
 

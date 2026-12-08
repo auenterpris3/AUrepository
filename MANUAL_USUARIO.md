@@ -26,6 +26,8 @@
 9. [Referencia de Estatus, Alertas y Cadena de Frío](#9-referencia-de-estatus-alertas-y-cadena-de-frío)
 10. [Integración con Controladores y Endpoints del Servidor (MVC)](#10-integración-con-controladores-y-endpoints-del-servidor-mvc)
 11. [Preguntas Frecuentes y Solución de Problemas](#11-preguntas-frecuentes-y-solución-de-problemas)
+12. [Verificación del Puente entre el Proyecto y la Base de Datos](#12-verificación-del-puente-entre-el-proyecto-y-la-base-de-datos)
+13. [Recomendaciones para el Manejo de Datos dentro del Sistema de Información AU](#13-recomendaciones-para-el-manejo-de-datos-dentro-del-sistema-de-información-au)
 
 ---
 
@@ -269,3 +271,103 @@ En el panel **Inventario Subregional** (`inventory.html`), utilice el formulario
 
 **4. ¿Qué debo hacer si un lote sufrió una desviación de temperatura durante el transporte?**
 En **Inventario Subregional**, seleccione el lote afectado y aplique la operación *Cambiar Estatus (Activo / Cuarentena)* mientras se evalúa su viabilidad, o registre *Baja Parcial por Merma / Cadena de Frío* indicando las dosis descartadas y el número de acta técnica.
+
+---
+
+## 12. Verificación del Puente entre el Proyecto y la Base de Datos
+
+El puente de comunicación entre el servidor de **AU Corporation** (`server/`) y la base de datos relacional **MySQL (`au_corporation_db`)** se gestiona a través del pool de conexiones en `server/config/database.ts` (controlador `mysql2/promise`) y el middleware de diagnóstico descentralizado en `server/middlewares/databaseConnectionMiddleware.ts`.
+
+Antes de iniciar operaciones clínicas o logísticas, el administrador técnico o coordinador puede comprobar que el puente está operativo siguiendo estos **4 pasos**:
+
+### Paso 1. Verificar variables de entorno de conexión
+Asegúrese de que las variables de entorno coincidan con su instancia local o institucional de MySQL (si no se definen, el sistema usa los valores por defecto):
+
+| Variable de Entorno | Valor por Defecto | Descripción |
+| :--- | :--- | :--- |
+| `DB_HOST` | `127.0.0.1` | Dirección IP o nombre de host del servidor MySQL. |
+| `DB_PORT` | `3306` | Puerto TCP del motor MySQL. |
+| `DB_USER` | `root` | Usuario MySQL con permisos sobre `au_corporation_db`. |
+| `DB_PASSWORD` | *(vacío)* | Contraseña del usuario de base de datos. |
+| `DB_NAME` | `au_corporation_db` | Nombre exacto del esquema 3FN creado por `database/schema.sql`. |
+| `DB_POOL_LIMIT` | `10` | Número máximo de conexiones simultáneas en el pool. |
+
+### Paso 2. Confirmar que el motor MySQL y el esquema 3FN existen
+Desde la terminal o consola de MySQL, verifique que el servicio esté activo y que el esquema contenga las **25 tablas base**, **2 vistas analíticas** y **5 triggers**:
+
+```sql
+USE au_corporation_db;
+SHOW FULL TABLES;
+SHOW TRIGGERS;
+```
+
+- **Resultado esperado:** 25 registros con `Table_type = BASE TABLE`, 2 vistas (`vw_existencias_subregion`, `vw_analisis_territorial_distribucion`) y 5 triggers activos (`trg_*`).
+
+### Paso 3. Probar la conectividad directa del puente (Ping desde Node.js)
+Compile el proyecto y ejecute la función de verificación del middleware de base de datos para medir conectividad, latencia y conteo de tablas en vivo:
+
+```bash
+# 1. Compilar TypeScript hacia ./dist
+npm run build
+
+# 2. Ejecutar prueba directa del puente Proyecto <-> MySQL
+node -e "const { verificarPuenteBaseDatos } = require('./dist/middlewares/databaseConnectionMiddleware.js'); verificarPuenteBaseDatos(undefined, true).then(r => { console.log(JSON.stringify(r, null, 2)); process.exit(r.conectado ? 0 : 1); });"
+```
+
+- **Indicador de puente saludable:** La salida JSON muestra `"conectado": true`, `"baseDatos": "au_corporation_db"`, `"tablasDetectadas": 25` y una `"latenciaMs"` baja (típicamente `< 100 ms` en red local).
+
+### Paso 4. Verificar la respuesta de la API REST en ejecución
+Inicie el servidor (`npm start`) y consulte un endpoint de lectura real que ejecute una consulta SQL contra MySQL:
+
+```bash
+# Consulta de verificación contra el catálogo PAI en MySQL
+curl http://localhost:3000/api/master/catalogos
+
+# Si el endpoint de salud del middleware está montado:
+curl http://localhost:3000/api/health/db
+```
+
+- **Puente operativo:** El servidor devuelve `HTTP 200` con `"ok": true` y el listado de vacunas (`catalogoVacunas`) o el estado de salud del esquema.
+- **Puente caído:** El servidor devuelve `HTTP 503` (con el middleware activo) o `HTTP 500` con el código de error de conexión.
+
+### Tabla de Diagnóstico Rápido ante Fallos del Puente
+
+| Síntoma / Código de Error | Causa Probable | Acción Correctiva |
+| :--- | :--- | :--- |
+| `ECONNREFUSED` | El servicio MySQL está detenido o escucha en otro puerto/host. | Iniciar el servicio MySQL y verificar `DB_HOST` y `DB_PORT`. |
+| `ER_ACCESS_DENIED_ERROR` | Usuario o contraseña incorrectos en `DB_USER` / `DB_PASSWORD`. | Corregir credenciales y verificar permisos `GRANT` en MySQL. |
+| `ER_BAD_DB_ERROR` | La base de datos `au_corporation_db` no ha sido creada. | Ejecutar `mysql -u root -p < database/schema.sql`. |
+| `ER_NO_SUCH_TABLE` | El esquema está incompleto o corrupto (`tablasDetectadas < 25`). | Re-ejecutar `database/schema.sql` en una base limpia. |
+| `SQLSTATE 45000` (`HTTP 422`) | El puente **sí funciona**, pero un trigger bloqueó una operación que viola las Reglas Macro/Micro (ej. despacho sin análisis demográfico factible o stock insuficiente). | Revisar el mensaje devuelto y cumplir el requisito normativo correspondiente antes de reintentar. |
+
+---
+
+## 13. Recomendaciones para el Manejo de Datos dentro del Sistema de Información AU
+
+Para preservar la integridad epidemiológica, la trazabilidad legal y la seguridad de la información clínica dentro del **Sistema de Información AU**, todo usuario y administrador debe aplicar las siguientes buenas prácticas:
+
+### 13.1 Calidad e Integridad de Datos Clínicos y Demográficos
+1. **Normalización de cédulas y filiación:** Registre siempre la cédula con prefijo estándar (`V-`, `E-`, `P-`) sin espacios ni puntos, verificando nombres, apellidos, fecha de nacimiento y grupo sanguíneo antes de guardar para evitar historiales duplicados.
+2. **Localización territorial obligatoria:** Asigne correctamente el **Estado, Municipio y Parroquia** de cada paciente y centro de salud. Estos datos alimentan directamente las `estadisticas_demograficas` y el motor de la **Regla 3 (Distribución Asistida por Demanda)**.
+3. **Actualización periódica de cohortes demográficas:** Las Subregiones deben mantener actualizados los censos de población total y población objetivo anual por parroquia para que las cuotas sugeridas reflejen la necesidad epidemiológica real.
+
+### 13.2 Control de Inventario Biológico y Cadena de Frío
+4. **Prohibición de ediciones manuales en base de datos:** Nunca modifique saldos de `inventario_subregion` o `inventario_centro_salud` directamente por SQL. Toda entrada, salida, merma o arqueo debe procesarse desde la interfaz/API para generar su asiento inmutable en `movimientos_inventario` (**Kardex**).
+5. **Aplicación del principio FEFO (*First Expired, First Out*):** Priorice siempre el despacho y aplicación de los lotes activos con fecha de vencimiento más próxima, verificando que ningún lote vencido ingrese ni permanezca en estatus `ACTIVO`.
+6. **Registro estricto de cadena de frío:** Documente la temperatura real del termo o cámara fría en cada recepción y traslado (`+2.0 °C a +8.0 °C` para biológicos refrigerados y `-20.0 °C a -15.0 °C` para congelación PAI). Ante cualquier excursión térmica, pase el lote a **`CUARENTENA`** de inmediato hasta dictamen técnico.
+7. **Arqueos físicos frecuentes con acta justificativa:** Realice conteos físicos periódicos en almacenes subregionales y refrigeradores locales; cualquier diferencia debe registrarse como `AJUSTE_INVENTARIO` o `MERMA_CADENA_FRIO` con acta técnica firmada.
+
+### 13.3 Cumplimiento de Reglas Institucionales (Macro y Micro)
+8. **Respeto a la jerarquía de abastecimiento:** Los Centros de Salud deben canalizar requerimientos exclusivamente por el canal digital Micro hacia su Subregión; únicamente las Subregiones radican **Oficios Escritos Formales en PDF** ante el MPPS.
+9. **Trazabilidad documental completa:** Conserve los archivos `.pdf` de oficios firmados y sellados, así como los soportes de laboratorio de los Certificados de Salud, con nomenclatura clara y legible para auditorías del Ente Maestro.
+10. **No omitir la compuerta de factibilidad demográfica:** Toda aprobación y despacho Micro debe contar con su dictamen registrado en `analisis_factibilidad_demografica` (`es_factible = TRUE`).
+
+### 13.4 Seguridad, Privacidad y Control de Acceso (RBAC)
+11. **Cuentas individuales e intransferibles:** Cada operador, registrador, médico examinador, coordinador o auditor debe operar únicamente con su usuario personal. Compartir credenciales invalida la trazabilidad legal de `auditoria_seguridad`.
+12. **Principio de mínimo privilegio:** Asigne a cada funcionario exclusivamente el rol RBAC requerido para su labor (`OPERADOR_VAC`, `REGISTRADOR`, `MEDICO_EXAMINADOR`, `COORDINADOR_CS`, `SUBREGION` o `MASTER`) y desactive (`activo = FALSE`) de inmediato las cuentas de personal egresado o trasladado.
+13. **Protección de datos sensibles y cierre de sesión:** Al tratarse de datos clínicos y exámenes serológicos, cierre sesión al finalizar la jornada en equipos compartidos y evite descargar o compartir listados de pacientes por canales no oficiales.
+14. **Gestión segura de secretos:** En despliegues productivos, almacene `DB_PASSWORD` y `AU_AUTH_SECRET` en variables de entorno protegidas (archivo `.env` excluido del repositorio Git) y utilice contraseñas robustas.
+
+### 13.5 Respaldos, Auditoría Forense y Continuidad Operativa
+15. **Copias de seguridad programadas:** Ejecute respaldos diarios automatizados de `au_corporation_db` (por ejemplo con `mysqldump --single-transaction --routines --triggers au_corporation_db > backup_au_YYYYMMDD.sql`) y verifique periódicamente su restauración en un entorno de pruebas.
+16. **Inmutabilidad de bitácoras:** Nunca elimine ni altere registros históricos de `auditoria_seguridad` ni de `movimientos_inventario`; revíselos periódicamente desde el panel **Master** para detectar accesos anómalos o patrones irregulares de consumo.

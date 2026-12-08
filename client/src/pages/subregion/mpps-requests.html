@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AU Corporation - Solicitud Centralizada al MPPS (Subregión)</title>
     <link rel="stylesheet" href="../../assets/styles.css">
+    <script src="../../assets/dynamic-tables.js" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -50,9 +51,9 @@
                     Toda requisición de la Subregión hacia el <strong>Ministerio del Poder Popular para la Salud (MPPS / Ente Maestro)</strong> exige la emisión y radicación de una <strong>Solicitud Escrita Formal (Oficio numerado y firmado)</strong> especificando los volúmenes requeridos por biológico. Una vez aprobada por el MPPS, los lotes se incorporan en <a href="inventory.html" style="color: #5731E3; font-weight: bold;">Inventario Subregional</a>.
                 </p>
             </div>
-            <a href="../master/mpps-approvals.html" class="nav-link-btn btn-secondary" title="Simular vista del Ente Maestro MPPS">
-                <i class="fa-solid fa-crown"></i> Ver Bandeja MPPS (Master)
-            </a>
+            <span class="au-badge au-badge-macro" title="Canal formal hacia el ente rector">
+                <i class="fa-solid fa-shield-halved"></i> Canal Oficial MPPS
+            </span>
         </div>
 
         <!-- KPIs de Solicitudes Macro -->
@@ -415,9 +416,9 @@
                 <td><span class="au-badge au-badge-brown"><i class="fa-solid fa-file-pdf"></i> ${nombrePdf}</span></td>
                 <td><span class="au-badge au-badge-macro">EMITIDA_MPPS</span></td>
                 <td>
-                    <a href="../master/mpps-approvals.html" class="nav-link-btn" style="padding: 6px 12px; font-size: 12px;">
-                        <i class="fa-solid fa-crown"></i> Evaluar en MPPS
-                    </a>
+                    <span class="au-badge au-badge-macro" style="font-size: 12px;">
+                        <i class="fa-solid fa-clock"></i> En revisión MPPS
+                    </span>
                 </td>
             `;
             tbody.prepend(nuevaFila);

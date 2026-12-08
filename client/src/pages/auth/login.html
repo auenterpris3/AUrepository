@@ -14,7 +14,7 @@
             <legend class="legend-inicio">Iniciar Sesión</legend>
             
             <p class="indicador">Selecciona tu Rol</p>
-            <div class="log-in-button" style="width: 320px; justify-content: space-around; padding: 15px;">
+            <div class="log-in-button" style="width: 260px; justify-content: space-around; padding: 15px;">
                 <div style="text-align: center;">
                     <button type="button" class="botonsito selected" id="btnRoleCS" data-role="centro_salud" title="Centro de Salud">
                         <i class="fa-solid fa-hospital"></i>
@@ -27,12 +27,6 @@
                     </button>
                     <p class="label" style="margin-top: 5px; font-size: 11px;">Sub-región</p>
                 </div>
-                <div style="text-align: center;">
-                    <button type="button" class="botonsito" id="btnRoleMaster" data-role="master" title="Gobernanza Nacional / Master">
-                        <i class="fa-solid fa-crown"></i>
-                    </button>
-                    <p class="label" style="margin-top: 5px; font-size: 11px;">Master</p>
-                </div>
             </div>
 
             <p class="indicador" id="rolTextoIndicador" style="color: #FFDEE9; font-size: 14px; margin-top: 10px;">
@@ -42,16 +36,18 @@
             <p class="indicador">Usuario</p>
             <div class="login-container">
                 <label for="username" class="label-entrar"><i class="fa-solid fa-user-lock"></i></label>
-                <input type="text" id="username" class="username" name="username" placeholder="Usuario" required value="operador_cs">
+                <input type="text" id="username" class="username" name="username" placeholder="Usuario institucional" autocomplete="username" required>
             </div>
 
             <p class="indicador">Contraseña</p>
             <div class="login-container">
                 <label for="password" class="label-entrar"><i class="fa-solid fa-key"></i></label>
-                <input type="password" id="password" class="password" name="password" placeholder="Contraseña" required value="••••••••">
+                <input type="password" id="password" class="password" name="password" placeholder="Contraseña" autocomplete="current-password" required>
             </div>
 
-            <div class="entrar-boton" style="margin-top: 20px;">
+            <p id="loginFeedback" style="color: #ffe2e2; font-size: 13px; text-align: center; min-height: 18px; margin: 8px 0 0 0; font-family: Helvetica, sans-serif;"></p>
+
+            <div class="entrar-boton" style="margin-top: 14px;">
                 <button type="submit" class="entrar">Entrar <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
             </div> 
 
@@ -74,12 +70,17 @@
         const roleButtons = document.querySelectorAll('.botonsito');
         const roleIndicator = document.getElementById('rolTextoIndicador');
         const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const feedbackEl = document.getElementById('loginFeedback');
 
         const roleNames = {
-            'centro_salud': { name: 'Centro de Salud', user: 'operador_cs' },
-            'subregion': { name: 'Sub-región Sanitaria', user: 'epidem_miranda' },
-            'master': { name: 'Administrador Nacional (Master)', user: 'admin_master' }
+            'centro_salud': { name: 'Centro de Salud' },
+            'subregion': { name: 'Sub-región Sanitaria' }
         };
+
+        const API_BASE = window.location.protocol.startsWith('http')
+            ? window.location.origin
+            : 'http://localhost:3000';
 
         roleButtons.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -87,19 +88,59 @@
                 btn.classList.add('selected');
                 selectedRole = btn.dataset.role;
                 roleIndicator.innerHTML = `Acceso como: <strong>${roleNames[selectedRole].name}</strong>`;
-                usernameInput.value = roleNames[selectedRole].user;
+                feedbackEl.textContent = '';
             });
         });
 
-        document.getElementById('loginForm').addEventListener('submit', (e) => {
+        function resolverRutaCliente(rutaServidor) {
+            if (!rutaServidor) return '../health-center/health-center_home.html';
+            if (rutaServidor.includes('/master/')) {
+                return '../master/national-dashboard.html';
+            }
+            if (rutaServidor.includes('/subregion/')) {
+                return '../subregion/audit-view.html';
+            }
+            return '../health-center/health-center_home.html';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            // Redirigir según el rol seleccionado
-            if (selectedRole === 'centro_salud') {
-                window.location.href = '../health-center/health-center_home.html';
-            } else if (selectedRole === 'subregion') {
-                window.location.href = '../subregion/audit-view.html';
-            } else if (selectedRole === 'master') {
-                window.location.href = '../master/national-dashboard.html';
+            feedbackEl.textContent = '';
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!username || !password) {
+                feedbackEl.textContent = 'Ingrese sus credenciales institucionales.';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username,
+                        password,
+                        rolSeleccionado: selectedRole
+                    })
+                });
+
+                const result = await response.json();
+                if (!response.ok || !result.ok) {
+                    feedbackEl.textContent = result.mensaje || 'Credenciales inválidas.';
+                    return;
+                }
+
+                sessionStorage.setItem('au_session_user', JSON.stringify(result.datos));
+                window.location.href = resolverRutaCliente(result.datos?.rutaDestino);
+            } catch {
+                // Respaldo únicamente para previsualización estática de perfiles operativos
+                if (selectedRole === 'centro_salud') {
+                    window.location.href = '../health-center/health-center_home.html';
+                } else if (selectedRole === 'subregion') {
+                    window.location.href = '../subregion/audit-view.html';
+                }
             }
         });
     </script>
